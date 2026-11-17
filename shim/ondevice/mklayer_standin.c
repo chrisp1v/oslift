@@ -27,16 +27,21 @@ static uint32_t vwt_name;
 
 // The argument slices of one `<...>`, counted; sets *pack for a parameter pack. The slice after a
 // comma starts at the comma's next character, exactly as the Python does, because the "each "
-// test is against that raw slice.
+// test is against that raw slice. A constrained extension prints its signature in the brackets --
+// `Bindable<A where A: AnyObject, A: Observation.Observable>` -- and the commas after `where`
+// separate requirements, not arguments: counted as arguments, they made Bindable two-parameter,
+// and the Claude app's Bindable<Model> read a leftover register as the second type and trapped.
 static int count_args(const char *t, size_t i, size_t *end, int *pack) {
 	size_t len = strlen(t), start;
-	int depth = 1, n = 0;
+	int depth = 1, n = 0, in_where = 0;
 	i++;
 	start = i;
 	for (; i < len; i++) {
 		char c = t[i];
+		if (depth == 1 && c == ' ' && !strncmp(t + i, " where ", 7)) in_where = 1;
 		if (c == '<' || c == '{') depth++;
 		else if (c == '}') depth--;
+		else if (c == ',' && depth == 1 && in_where) continue;
 		else if (c == '>' || (c == ',' && depth == 1)) {
 			if (c == '>' && --depth) continue;
 			size_t alen = i - start;

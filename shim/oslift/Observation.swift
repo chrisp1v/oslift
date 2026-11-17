@@ -23,14 +23,17 @@
 //   registration that tracking made.
 //
 // Not here: the SPI that SwiftUI 17 uses (ObservationTracking, the willSet:/didSet: forms of
-// withObservationTracking) -- nothing on 16.5 calls it, and an app does not import it -- and the
-// iOS 26 Observations sequence, which the layer answers as a stand-in type until an app needs it.
-// That also means 16.5's SwiftUI does not re-render a view when an @Observable it reads changes:
-// that integration is SwiftUI's, not this module's.
+// withObservationTracking) -- nothing on 16.5 calls it, and an app does not import it. The iOS 26
+// Observations sequence is here (below): the Claude app waits on one to leave its launch screen.
+// SwiftUI 17 re-renders a view when an @Observable it read changes; 16.5's SwiftUI does not know
+// the protocol, so that is done here (see _OsliftViewInvalidation below): a read during a SwiftUI
+// body records the AttributeGraph attribute being evaluated, and the property's next willSet
+// invalidates it, which is what SwiftUI 17's own observation of a body does.
 //
 // ObservationRegistrar is resilient (not @frozen), so an app reaches its size and copies only
 // through this library's metadata and value witnesses: the layout below is ours to choose.
 import Darwin
+import Dispatch
 
 @available(iOS 13.0, macOS 10.15, *)
 public protocol Observable {
@@ -49,6 +52,24 @@ internal final class _ObservationContext: @unchecked Sendable {
 	private let lock: UnsafeMutablePointer<os_unfair_lock>
 	private var registrations: [Int: Registration] = [:]
 	private var nextID = 0
+	// The SwiftUI attributes that read each key path since its last willSet.
+	private var views: [AnyKeyPath: [UInt32: _OsliftViewInvalidation.Subgraph]] = [:]
+
+	func addView(_ attribute: UInt32, _ subgraph: _OsliftViewInvalidation.Subgraph,
+	             for keyPath: AnyKeyPath) {
+		os_unfair_lock_lock(lock)
+		if views[keyPath]?[attribute] == nil {
+			views[keyPath, default: [:]][attribute] = subgraph
+		}
+		os_unfair_lock_unlock(lock)
+	}
+
+	func takeViews(_ keyPath: AnyKeyPath) -> [UInt32: _OsliftViewInvalidation.Subgraph] {
+		os_unfair_lock_lock(lock)
+		let taken = views.removeValue(forKey: keyPath) ?? [:]
+		os_unfair_lock_unlock(lock)
+		return taken
+	}
 
 	init() {
 		lock = .allocate(capacity: 1)
@@ -194,6 +215,8 @@ public struct ObservationRegistrar: Sendable {
 
 	public func access<Subject, Member>(_ subject: Subject, keyPath: KeyPath<Subject, Member>)
 	where Subject: Observable {
+		_OsliftViewInvalidation.record(keyPath, context)
+		_ObservationsCollector.current?.add(keyPath, context)
 		guard let list = _ObservationThreadLocal.value else { return }
 		if list.pointee == nil { list.pointee = _ObservationAccessList() }
 		list.pointee!.add(keyPath, context)
@@ -202,6 +225,7 @@ public struct ObservationRegistrar: Sendable {
 	public func willSet<Subject, Member>(_ subject: Subject, keyPath: KeyPath<Subject, Member>)
 	where Subject: Observable {
 		for action in context.willSet(keyPath) { action() }
+		_OsliftViewInvalidation.invalidate(context.takeViews(keyPath))
 	}
 
 	public func didSet<Subject, Member>(_ subject: Subject, keyPath: KeyPath<Subject, Member>)
@@ -266,4 +290,302 @@ public func withObservationTracking<T>(
 		_ObservationInstalled.install(list, onChange: onChange())
 	}
 	return result
+}
+
+// SwiftUI's half of observation, for a SwiftUI without it. A body is evaluated as an AttributeGraph
+// attribute on the main thread, and AGGraphGetCurrentAttribute names it while it runs; a read made
+// then is a dependency of that body. The property's next willSet invalidates each such attribute
+// on the main queue, as SwiftUI 17's observation of a body does, and SwiftUI updates it with the
+// rest of the graph. An attribute is kept with its subgraph (retained), and invalidated only while
+// that subgraph is valid: a view that went away since has nothing left to invalidate. Each
+// registration is one-shot, like the module's own: the next evaluation records it again.
+// OSLIFT_TRACE_OBSERVATION=1 logs each attribute recorded and invalidated.
+@available(iOS 13.0, macOS 10.15, *)
+internal enum _OsliftViewInvalidation {
+	internal final class Subgraph: @unchecked Sendable {
+		let ref: UnsafeRawPointer
+		init(_ ref: UnsafeRawPointer) {
+			self.ref = ref
+			_ = Unmanaged<AnyObject>.fromOpaque(ref).retain()
+		}
+		deinit {
+			Unmanaged<AnyObject>.fromOpaque(ref).release()
+		}
+	}
+
+	private typealias GetCurrent = @convention(c) () -> UInt32
+	private typealias GetSubgraph = @convention(c) (UInt32) -> UnsafeRawPointer?
+	private typealias IsValid = @convention(c) (UnsafeRawPointer) -> Bool
+	private typealias Invalidate = @convention(c) (UInt32) -> Void
+
+	private struct Graph {
+		let current: GetCurrent
+		let subgraph: GetSubgraph
+		let isValid: IsValid
+		let invalidate: Invalidate
+	}
+
+	private static let graph: Graph? = {
+		guard let ag = dlopen("/System/Library/PrivateFrameworks/AttributeGraph.framework/AttributeGraph",
+		                      RTLD_NOLOAD | RTLD_LAZY),
+		      let current = dlsym(ag, "AGGraphGetCurrentAttribute"),
+		      let subgraph = dlsym(ag, "AGGraphGetAttributeSubgraph"),
+		      let isValid = dlsym(ag, "AGSubgraphIsValid"),
+		      let invalidate = dlsym(ag, "AGGraphInvalidateValue") else { return nil }
+		return Graph(current: unsafeBitCast(current, to: GetCurrent.self),
+		             subgraph: unsafeBitCast(subgraph, to: GetSubgraph.self),
+		             isValid: unsafeBitCast(isValid, to: IsValid.self),
+		             invalidate: unsafeBitCast(invalidate, to: Invalidate.self))
+	}()
+
+	private static let tracing: Bool = {
+		guard let v = getenv("OSLIFT_TRACE_OBSERVATION") else { return false }
+		return v.pointee == 0x31
+	}()
+
+	// AttributeGraph's nil attribute, which the current attribute is outside an update.
+	private static let none: UInt32 = 2
+
+	nonisolated(unsafe) private static var probes = 0
+	nonisolated(unsafe) private static var inUpdate = 0
+
+	static func record(_ keyPath: AnyKeyPath, _ context: _ObservationContext) {
+		if tracing {
+			probes += 1
+			let current = graph.map { $0.current() } ?? 0
+			if current != none { inUpdate += 1 }
+			if probes <= 8 || probes % 500 == 0 {
+				fputs("[oslift] observation: access #\(probes) \(keyPath) on \(pthread_main_np() != 0 ? "main" : "a background thread"), attribute \(current); \(inUpdate) so far inside an update\n", stderr)
+			}
+			if probes <= 3 {
+				// The images on the stack, innermost first: inside a body evaluation they include
+				// AttributeGraph and SwiftUI's update.
+				var frames = [UnsafeMutableRawPointer?](repeating: nil, count: 48)
+				let n = backtrace(&frames, 48)
+				var images: [String] = []
+				for i in 0..<Int(n) {
+					var info = Dl_info()
+					if let f = frames[i], dladdr(f, &info) != 0, let name = info.dli_fname {
+						let image = String(cString: name).split(separator: "/").last.map(String.init) ?? "?"
+						let offset = UInt(bitPattern: f) &- UInt(bitPattern: info.dli_fbase)
+						images.append("\(image)+0x\(String(offset, radix: 16))")
+					}
+				}
+				fputs("[oslift] observation: stack \(images.joined(separator: " "))\n", stderr)
+			}
+		}
+		guard pthread_main_np() != 0, let graph else { return }
+		let attribute = graph.current()
+		guard attribute != none, attribute != 0, let sub = graph.subgraph(attribute) else { return }
+		context.addView(attribute, Subgraph(sub), for: keyPath)
+		if tracing {
+			fputs("[oslift] observation: attribute \(attribute) read \(keyPath)\n", stderr)
+		}
+	}
+
+	static func invalidate(_ views: [UInt32: Subgraph]) {
+		guard !views.isEmpty, let graph else { return }
+		DispatchQueue.main.async {
+			for (attribute, subgraph) in views where graph.isValid(subgraph.ref) {
+				graph.invalidate(attribute)
+				if tracing {
+					fputs("[oslift] observation: invalidated attribute \(attribute)\n", stderr)
+				}
+			}
+		}
+	}
+}
+
+// ---- Observations (iOS 26) ----
+//
+// An async sequence of a closure's value: the first next() returns it as it is, and each next()
+// after suspends until a property the last evaluation read is about to change, then evaluates the
+// closure again and returns that. The closure is @isolated(any) and runs where it is isolated, so
+// what it reads is collected through a task-local rather than this module's thread-local list: the
+// task follows it onto its actor's thread. A change is caught by the module's own one-shot willSet
+// registrations, as withObservationTracking's are. Declared as the real module declares it, so the
+// app's calls -- typed throws, the isolation parameter, the async function pointer -- line up.
+
+@available(iOS 13.0, macOS 10.15, *)
+internal final class _ObservationsCollector: @unchecked Sendable {
+	@TaskLocal static var current: _ObservationsCollector?
+
+	private let lock: UnsafeMutablePointer<os_unfair_lock>
+	private var list = _ObservationAccessList()
+
+	init() {
+		lock = .allocate(capacity: 1)
+		lock.initialize(to: os_unfair_lock())
+	}
+
+	deinit {
+		lock.deinitialize(count: 1)
+		lock.deallocate()
+	}
+
+	func add(_ keyPath: AnyKeyPath, _ context: _ObservationContext) {
+		os_unfair_lock_lock(lock)
+		list.add(keyPath, context)
+		os_unfair_lock_unlock(lock)
+	}
+
+	var count: Int {
+		os_unfair_lock_lock(lock)
+		defer { os_unfair_lock_unlock(lock) }
+		return list.entries.count
+	}
+
+	// One-shot observers on everything read; the first willSet of any of them wakes the waiter
+	// and cancels the rest.
+	func arm() -> _ObservationsWaiter {
+		os_unfair_lock_lock(lock)
+		let entries = list.entries
+		os_unfair_lock_unlock(lock)
+		let waiter = _ObservationsWaiter()
+		for (_, entry) in entries {
+			let id = entry.context.register(entry.properties, willSet: { [waiter] in waiter.signal() })
+			waiter.track(entry.context, id)
+		}
+		return waiter
+	}
+}
+
+@available(iOS 13.0, macOS 10.15, *)
+internal final class _ObservationsWaiter: @unchecked Sendable {
+	private let lock: UnsafeMutablePointer<os_unfair_lock>
+	private var changed = false
+	private var finished = false
+	private var continuation: CheckedContinuation<Void, Never>?
+	private var registrations: [(_ObservationContext, Int)] = []
+
+	init() {
+		lock = .allocate(capacity: 1)
+		lock.initialize(to: os_unfair_lock())
+	}
+
+	deinit {
+		cancelRegistrations()
+		lock.deinitialize(count: 1)
+		lock.deallocate()
+	}
+
+	func track(_ context: _ObservationContext, _ id: Int) {
+		os_unfair_lock_lock(lock)
+		registrations.append((context, id))
+		os_unfair_lock_unlock(lock)
+	}
+
+	private func cancelRegistrations() {
+		os_unfair_lock_lock(lock)
+		let toCancel = registrations
+		registrations = []
+		os_unfair_lock_unlock(lock)
+		for (context, id) in toCancel { context.cancel(id) }
+	}
+
+	func signal() {
+		os_unfair_lock_lock(lock)
+		let waiting = continuation
+		continuation = nil
+		if waiting == nil { changed = true }
+		os_unfair_lock_unlock(lock)
+		cancelRegistrations()
+		waiting?.resume()
+	}
+
+	// False when the task was cancelled instead.
+	func wait() async -> Bool {
+		await withTaskCancellationHandler {
+			await withCheckedContinuation { (c: CheckedContinuation<Void, Never>) in
+				os_unfair_lock_lock(lock)
+				if changed || finished {
+					os_unfair_lock_unlock(lock)
+					c.resume()
+				} else {
+					continuation = c
+					os_unfair_lock_unlock(lock)
+				}
+			}
+		} onCancel: {
+			os_unfair_lock_lock(lock)
+			finished = true
+			let waiting = continuation
+			continuation = nil
+			os_unfair_lock_unlock(lock)
+			waiting?.resume()
+		}
+		return !Task.isCancelled
+	}
+}
+
+@available(iOS 13.0, macOS 10.15, *)
+public struct Observations<Element: Sendable, Failure: Error>: AsyncSequence, Sendable {
+	let emit: @isolated(any) @Sendable () throws(Failure) -> Element
+
+	public init(@_inheritActorContext _ emit: @escaping @isolated(any) @Sendable () throws(Failure) -> Element) {
+		self.emit = emit
+		_ObservationsTrace.say("made, of \(Element.self)")
+	}
+
+	public struct Iterator: AsyncIteratorProtocol {
+		let emit: @isolated(any) @Sendable () throws(Failure) -> Element
+		var waiter: _ObservationsWaiter?
+		var done = false
+
+		init(emit: @escaping @isolated(any) @Sendable () throws(Failure) -> Element) {
+			self.emit = emit
+		}
+
+		public mutating func next(
+			isolation iterationIsolation: isolated (any Actor)? = #isolation
+		) async throws(Failure) -> Element? {
+			if done { return nil }
+			_ObservationsTrace.say("next() \(waiter == nil ? "first" : "waiting for a change")")
+			if let waiter {
+				self.waiter = nil
+				if !(await waiter.wait()) {
+					done = true
+					return nil
+				}
+			}
+			let collector = _ObservationsCollector()
+			let emit = self.emit
+			let result: Result<Element, Failure> = await _ObservationsCollector.$current.withValue(collector) {
+				do throws(Failure) {
+					return .success(try await emit())
+				} catch {
+					return .failure(error)
+				}
+			}
+			waiter = collector.arm()
+			_ObservationsTrace.say("next() evaluated, \(collector.count) object(s) read")
+			switch result {
+			case .success(let value):
+				return value
+			case .failure(let error):
+				done = true
+				throw error
+			}
+		}
+	}
+
+	public func makeAsyncIterator() -> Iterator {
+		Iterator(emit: emit)
+	}
+}
+
+@available(iOS 13.0, macOS 10.15, *)
+extension Observations.Iterator {
+	// The requirement as the older AsyncIteratorProtocol states it, for the deployment target.
+	public mutating func next() async throws -> Element? {
+		try await next(isolation: nil)
+	}
+}
+
+@available(iOS 13.0, macOS 10.15, *)
+internal enum _ObservationsTrace {
+	static let on: Bool = getenv("OSLIFT_TRACE_OBSERVATION").map { $0.pointee == 0x31 } ?? false
+	static func say(_ what: @autoclosure () -> String) {
+		if on { fputs("[oslift] Observations: \(what())\n", stderr) }
+	}
 }

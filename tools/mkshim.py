@@ -226,9 +226,14 @@ def swift_flags(path):
     A stand-in for a resilient type has to be lowered as one: the app passes and returns such a
     value by address and hands a generic member its Self metadata, whereas swiftc lowers a module's
     own small struct by value unless the module is built for library evolution.
+
+    {OLDEST_SDK} stands for the oldest SDK the pack builds against (the clang SDK): a forward
+    that conforms an older type to a protocol the newer SDK has grown -- SerialExecutor -- compiles
+    against the protocol as the oldest OS declares it, so its witness table names no requirement or
+    default that OS does not have (dispatch_serial_queue.swift).
     """
     with open(path) as f:
-        return [flag for line in f
+        return [flag.replace("{OLDEST_SDK}", SDK) for line in f
                 for m in [re.search(r"OSLIFT_SWIFTFLAGS:\s*(.*)$", line)] if m
                 for flag in m.group(1).split()]
 
@@ -876,6 +881,105 @@ def load_sdk_plan(path, everywhere=False):
             conformances)
 
 
+# Standard-library protocols are mangled as substitutions; the rest are spelled out.
+STDLIB_PROTOCOLS = {
+    "Equatable": "$sSQMp", "Hashable": "$sSHMp", "Comparable": "$sSLMp",
+    "Sequence": "$sSTMp", "Collection": "$sSlMp", "BidirectionalCollection": "$sSKMp",
+    "RandomAccessCollection": "$sSkMp", "MutableCollection": "$sSMMp",
+    "RangeReplaceableCollection": "$sSmMp", "RawRepresentable": "$sSYMp",
+    "BinaryInteger": "$sSzMp", "FixedWidthInteger": "$ss17FixedWidthIntegerMp",
+    "BinaryFloatingPoint": "$sSBMp", "FloatingPoint": "$sSFMp", "Numeric": "$sSjMp",
+    "SignedNumeric": "$sSgMp", "Strideable": "$sSxMp", "StringProtocol": "$sSyMp",
+    "Error": "$ss5ErrorMp", "Identifiable": "$ss12IdentifiableMp",
+    "CustomStringConvertible": "$ss23CustomStringConvertibleMp",
+    "Encodable": "$sSEMp", "Decodable": "$sSeMp",
+}
+# Protocols with no witness table, which add no key argument.
+MARKER_NAMES = {"Sendable", "Copyable", "Escapable", "BitwiseCopyable", "SendableMetatype"}
+INTERFACE_TYPE = re.compile(
+    r"\b(?:struct|enum|class)\s+(\w+)<([^>]*)>([^{]*)\{")
+
+
+def interface_requirements(sdk, entries, wanted, exported):
+    """{descriptor: key requirements} for generic types the symbol graphs leave out -- the
+    underscored ones, which the worklist has only as symbols -- read from their declarations in
+    the SDK's textual interfaces. An app passes the real type's key arguments, so a stand-in that
+    declares none for `_ValueTransactionModifier<Value: Equatable>` put the field offset vector
+    over the Equatable table, and the Claude app copied a closure from the wrong offset. The same
+    certainty rule as sdkmap.key_requirements: one non-marker protocol per parameter at most, its
+    descriptor one the SDK exports, else None (`?`, no stand-in rather than a wrong one)."""
+    texts = {}
+
+    def interface(module):
+        if module not in texts:
+            texts[module] = ""
+            for base in (f"System/Library/Frameworks/{module}.framework/Modules",
+                         "usr/lib/swift"):
+                path = os.path.join(sdk, base, f"{module}.swiftmodule",
+                                    "arm64e-apple-ios.swiftinterface")
+                if os.path.exists(path):
+                    with open(path, errors="replace") as f:
+                        texts[module] = f.read()
+                    break
+        return texts[module]
+
+    def descriptor(protocol):
+        mod, _, name = protocol.rpartition("::")
+        name = name.strip()
+        if mod in ("", "Swift") and name in STDLIB_PROTOCOLS:
+            return STDLIB_PROTOCOLS[name]
+        mods = [mod] + (["SwiftUI"] if mod == "SwiftUICore" else [])
+        for m in mods:
+            sym = f"$s{len(m)}{m}{len(name)}{name}Mp"
+            if "_" + sym in exported:
+                return sym
+        return None
+
+    found = {}
+    for e in entries:
+        sym = e.get("id")
+        if sym not in wanted or not e.get("module"):
+            continue
+        name = (e.get("name") or "").rsplit(".", 1)[-1]
+        text = interface(e["module"])
+        for m in INTERFACE_TYPE.finditer(text):
+            if m.group(1) != name:
+                continue
+            params, constraints = [], []
+            for p in m.group(2).split(","):
+                p = p.strip()
+                if not p:
+                    continue
+                head, _, inline = p.partition(":")
+                params.append(head.strip())
+                constraints += [(head.strip(), c) for c in inline.split("&") if c.strip()]
+            where = m.group(3).partition(" where ")[2]
+            for c in where.split(","):
+                lhs, _, rhs = c.partition(":")
+                if rhs:
+                    constraints.append((lhs.strip(), rhs))
+            per, certain = {}, True
+            for lhs, rhs in constraints:
+                rhs = rhs.strip()
+                proto = rhs.rpartition("::")[2].strip()
+                if rhs.startswith("~") or proto in MARKER_NAMES or proto == "AnyObject":
+                    continue
+                if lhs not in params or lhs in per:
+                    certain = False
+                    break
+                d = descriptor(rhs)
+                if not d:
+                    certain = False
+                    break
+                per[lhs] = d
+            found[sym] = (len(params),
+                          [[params.index(p), d] for p, d in sorted(per.items(),
+                                                                  key=lambda x: params.index(x[0]))]
+                          if certain else None)
+            break
+    return found
+
+
 def requirement_row(requirements):
     """A generic type's key requirements as generic-requirements.txt spells them: each
     `parameter index:protocol descriptor`, space-separated and in the signature's order, or `?`
@@ -1410,6 +1514,14 @@ def main_sdk(a):
     # Each missing generic type's requirements that add a key argument, for mklayer to declare on
     # the stand-in it writes: an app passes the real type's key arguments, and a stand-in that
     # declares fewer reads a witness table, or the pointer to more than three, as metadata.
+    # The underscored generic types the graphs leave out, from their declarations.
+    _h, worklist_entries = sdkmap.read_worklist(a.sdk_plan)
+    undeclared = {s for s in all_missing if typegen.DESCRIPTOR.match(s) and s not in requirements}
+    for s, (params, reqs) in interface_requirements(sdk, worklist_entries, undeclared,
+                                                    not_everywhere).items():
+        if params:
+            requirements[s] = reqs
+            arity[s] = (params, False)
     with open(os.path.join(a.out, GENERIC_REQUIREMENTS), "w") as f:
         f.write("".join(f"{s}\t{arity[s][0]}\t{requirement_row(r)}\n"
                         for s, r in sorted(requirements.items()) if s in all_missing))

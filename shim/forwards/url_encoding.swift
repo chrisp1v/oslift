@@ -12,6 +12,7 @@
 // through x8, URL being resilient; where the OS has the initialiser the layer re-exports its own.
 //
 // OSLIFT_PROVIDES: _$s10Foundation3URLV6string25encodingInvalidCharactersACSgSSh_SbtcfC
+// OSLIFT_PROVIDES: _$s10Foundation13URLComponentsV6string25encodingInvalidCharactersACSgSSh_SbtcfC
 import Foundation
 
 private let osliftURLCharacters: CharacterSet = {
@@ -31,4 +32,20 @@ public func osliftURL(string: __shared String, encodingInvalidCharacters: Bool) 
 		return nil
 	}
 	return URL(string: encoded)
+}
+
+// URLComponents(string:encodingInvalidCharacters:), the same initialiser on URLComponents (iOS 17),
+// answered the same way; the Claude app reached it through the stub.
+@_silgen_name("$s10Foundation13URLComponentsV6string25encodingInvalidCharactersACSgSSh_SbtcfC")
+public func osliftURLComponents(string: __shared String, encodingInvalidCharacters: Bool)
+    -> URLComponents? {
+	if let components = URLComponents(string: string) {
+		return components
+	}
+	guard encodingInvalidCharacters,
+	      let encoded = string.addingPercentEncoding(withAllowedCharacters: osliftURLCharacters)
+	else {
+		return nil
+	}
+	return URLComponents(string: encoded)
 }

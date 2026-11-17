@@ -176,9 +176,17 @@ def components(demangled):
 def _arguments(text, i):
     """text[i] is '<'; returns (the top-level arguments, the index past the matching '>')."""
     i += 1
-    depth, start, args = 1, i, []
+    depth, start, args, in_where = 1, i, [], False
     while i < len(text):
         c = text[i]
+        # A constrained extension prints its signature in the brackets -- `Bindable<A where
+        # A: AnyObject, A: Observation.Observable>` -- and the commas after `where` separate
+        # requirements, not arguments (mklayer_standin.c's count_args does the same).
+        if depth == 1 and text.startswith(" where ", i):
+            in_where = True
+        if c == "," and depth == 1 and in_where:
+            i += 1
+            continue
         if c in "<{":
             depth += 1
         elif c == "}":

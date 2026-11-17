@@ -39,6 +39,14 @@ def shipped_standins(root):
     return names
 
 
+def shipped_file(root, name):
+    for d in STANDIN_DIRS:
+        for dirpath, _dirnames, filenames in os.walk(os.path.join(root, d)):
+            if name in filenames:
+                return os.path.join(dirpath, name)
+    return None
+
+
 def slices_of(path):
     out = subprocess.run(["xcrun", "lipo", "-archs", path], capture_output=True,
                          text=True).stdout.split()
@@ -176,6 +184,13 @@ def main():
         for p, is_re, _weak in deps:
             if is_re:
                 selfable |= closure(images, p)
+                # A library this OS lacks that the package ships is answered by the shipped file:
+                # the Observation stand-in, whose protocol descriptor a forward conforming to or
+                # constrained on Observable names.
+                if p not in images and os.path.basename(p) in standins:
+                    shipped = shipped_file(root, os.path.basename(p))
+                    if shipped:
+                        selfable |= set(own_exports(shipped, arch))
 
         unresolved = []
         entries = imports(a.dylib, arch, deps)

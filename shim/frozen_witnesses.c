@@ -564,6 +564,30 @@ static struct frozen_witnesses *frozen_compute(struct frozen_eval *e, uint32_t *
 	return w;
 }
 
+// OSLIFT_TRACE_FROZEN=1: each laid-out instantiation's size, inline-ness and leaves, for telling
+// which frozen value a fault in these witnesses was copying.
+static void trace_layout(void **md, const struct frozen_witnesses *w) {
+	static int on = -1;
+	if (on < 0) {
+		const char *v = getenv("OSLIFT_TRACE_FROZEN");
+		on = v && v[0] == '1';
+	}
+	if (!on) return;
+	const int32_t *d = md[1];
+	const char *name = d ? (const char *)&d[2] + d[2] : "?";
+	fprintf(stderr, "[oslift] frozen %s at %p: %zu bytes, %s, witnesses %p:", name, (void *)md,
+	        w->vw.size, (w->vw.flags & VW_NON_INLINE) ? "boxed" : "inline", (const void *)w);
+	for (uint32_t i = 0; i < w->leaves; i++) {
+		char t[96] = "data";
+		if (w->leaf[i].type) {
+			TypeNamePair n = swift_getTypeName(w->leaf[i].type, true);
+			snprintf(t, sizeof t, "%.*s", (int)(n.length < 80 ? n.length : 80), n.data);
+		}
+		fprintf(stderr, " +%u %s", w->leaf[i].offset, t);
+	}
+	fprintf(stderr, "\n");
+}
+
 // A type context descriptor's name is a relative pointer in its third word.
 static void say_left(const void *descriptor, const char *why) {
 	const int32_t *d = descriptor;
@@ -611,6 +635,7 @@ SWIFTCALL MetadataDependency oslift_frozen_complete(void *type, void *context,
 	}
 	write_offsets(md, offsets, table->fields);
 	md[-1] = w;
+	trace_layout(md, w);
 	return (MetadataDependency){ NULL, 0 };
 }
 
@@ -641,5 +666,6 @@ int oslift_frozen_layout(void *type, const struct frozen_table *table) {
 	}
 	write_offsets(md, offsets, table->fields);
 	md[-1] = w;
+	trace_layout(md, w);
 	return 1;
 }

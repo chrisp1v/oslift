@@ -87,7 +87,7 @@ $(OUT)/lib/libswiftObservation.dylib: Observation.swift Makefile | $(OUT)/lib
 			-enable-library-evolution -emit-library -O -o $(OUT)/obs.$$a.dylib $< \
 			-Xlinker -install_name -Xlinker /usr/lib/swift/libswiftObservation.dylib \
 			-Xlinker -ignore_auto_link -L "$(SDK)/usr/lib/swift" -L "$(SDK)/usr/lib" \
-			-lswiftCore -lswiftDarwin -lobjc || exit 1; \
+			-lswiftCore -lswiftDarwin -lswiftDispatch -lswiftObjectiveC -lswift_Concurrency -lobjc || exit 1; \
 	done
 	$(call merge,$(foreach a,$(ARCHS),$(OUT)/obs.$(a).dylib),$@)
 	ldid -S $@

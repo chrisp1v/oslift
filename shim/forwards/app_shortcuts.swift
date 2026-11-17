@@ -9,6 +9,7 @@
 // when the system collects the app's shortcuts, not behind an availability check.
 // OSLIFT_PROVIDES: _$s10AppIntents0A16ShortcutsBuilderO10buildBlockySayAA0A8ShortcutVGAGd_tFZ
 // OSLIFT_PROVIDES: _$s10AppIntents0A16ShortcutsBuilderO15buildExpressionySayAA0A8ShortcutVGAFFZ
+// OSLIFT_PROVIDES: _$s10AppIntents0A8ShortcutV6intent7phrases10shortTitle15systemImageNameACx_SayAA0aC6PhraseVyxGG10Foundation23LocalizedStringResourceVSSYttcAA0A6IntentRzlufC
 import AppIntents
 
 // AppIntents is iOS 16 and the pack is built for 15.0, which has no such framework. Marked, the
@@ -24,5 +25,30 @@ extension AppShortcutsBuilder {
 	@_silgen_name("$s10AppIntents0A16ShortcutsBuilderO15buildExpressionySayAA0A8ShortcutVGAFFZ")
 	public static func osliftBuildExpression(_ shortcut: AppShortcut) -> [AppShortcut] {
 		[shortcut]
+	}
+}
+
+// AppShortcut(intent:phrases:shortTitle:systemImageName:) with both labels non-optional, the overload
+// iOS 17 added. 16.x has the same initialiser with the two optional, so this is that one with the
+// values passed on: the same shortcut. As a stub it left the AppShortcut uninitialised, and the Apple
+// Store app (18.0 build) faulted when buildExpression copied it. The older one is called by its
+// symbol, because its systemImageName is `_const` and the compiler takes only a literal there. An
+// initialiser's arguments are owned, so they are passed on owned. Where the OS has the overload the
+// layer re-exports its own.
+@available(iOS 16.0, *)
+@_silgen_name("$s10AppIntents0A8ShortcutV6intent7phrases10shortTitle15systemImageNameACx_SayAA0aC6PhraseVyxGG10Foundation23LocalizedStringResourceVSgSSSgYttcAA0A6IntentRzlufC")
+func osliftAppShortcutWithOptionals<Intent: AppIntent>(
+    _ intent: __owned Intent, _ phrases: __owned [AppShortcutPhrase<Intent>],
+    _ shortTitle: __owned LocalizedStringResource?, _ systemImageName: __owned String?
+) -> AppShortcut
+
+@available(iOS 16.0, *)
+extension AppShortcut {
+	@_silgen_name("$s10AppIntents0A8ShortcutV6intent7phrases10shortTitle15systemImageNameACx_SayAA0aC6PhraseVyxGG10Foundation23LocalizedStringResourceVSSYttcAA0A6IntentRzlufC")
+	public init<Intent: AppIntent>(osliftIntent intent: __owned Intent,
+	                               phrases: __owned [AppShortcutPhrase<Intent>],
+	                               shortTitle: __owned LocalizedStringResource,
+	                               systemImageName: __owned String) {
+		self = osliftAppShortcutWithOptionals(intent, phrases, shortTitle, systemImageName)
 	}
 }
