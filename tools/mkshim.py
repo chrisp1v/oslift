@@ -102,7 +102,7 @@ SHIM_SOURCES = ("runtime.c", "swift_witness_patch.c", "layer_binds.c", "layer_he
                 "addr_describe.c", "standin_report.c", "decrypted_dump.c",
                 "metal_language.x", "metal_probe.m", "ui_dump.m",
                 "metal_drawable.x", "objc_standins.x", "frozen_witnesses.c",
-                "layout_fixups.c", "code_dump.c")
+                "layout_fixups.c", "code_dump.c", "hang_report.c")
 SOURCE_EXTS = (".c", ".m", ".x", ".S", ".swift")
 
 # Requirement descriptors are left undefined so they bind to absolute 0 through the resolveSymbol
@@ -681,6 +681,9 @@ def build(out, entries, standins, thunks, protocols, types,
                 swift_objs.append(ms)
 
         cflags = ["-arch", arch, "-isysroot", SDK, "-target", f"{arch}-apple-ios{TARGET_OS}", "-O2",
+                  # A dropped attribute changes a calling convention without a word in the build
+                  # (clang ignored swift_self, and a forward read its self from x3).
+                  "-Werror=unknown-attributes",
                   # oslift_shim.h, for the .x files, whose Logos output is compiled from `out`.
                   "-I", SHIM,
                   # oslift_layer.h, for the paths the shim and the daemon have to agree on.
@@ -898,6 +901,12 @@ CHOSEN_LAYOUTS = {
     "_$s7SwiftUI14MoveTransitionVMn": "-\t-\td:1:1",                # edge
     "_$s7SwiftUI14PushTransitionVMn": "-\t-\td:1:1",                # edge
     "_$s7SwiftUI16OffsetTransitionVMn": "-\t-\td:8:8 d:8:8",        # width, height
+    # (traits: OsliftMutableTraits) -- shim/forwards/trait_overrides.m and trait_mutations.swift:
+    # traitOverrides' value, and the conformer a mutations closure's existential holds.
+    "_$s5UIKit16UITraitOverridesVMn": "-\t-\tu",
+    # (space: CoordinateSpace) -- shim/forwards/coordinate_space.swift: `.named(_:)` and
+    # `.scrollView` write it, frame(in:) reads it.
+    "_$s7SwiftUI20NamedCoordinateSpaceVMn": "-\t-\tt:7SwiftUI15CoordinateSpaceO",
 }
 
 

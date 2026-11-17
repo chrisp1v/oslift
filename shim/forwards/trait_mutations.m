@@ -15,11 +15,7 @@
 #import <dlfcn.h>
 #import <objc/runtime.h>
 
-@interface OsliftMutableTraits : NSObject {
-	@public
-	UITraitCollection *_current;
-}
-@end
+#import "trait_objects.h"
 
 @implementation OsliftMutableTraits
 
@@ -84,10 +80,15 @@ static id oslift_mutable_traits_nothing(id self, SEL _cmd) {
 
 @end
 
-// The collection a block makes, starting from base.
-static UITraitCollection *build(UITraitCollection *base, void (^mutations)(id)) {
+OsliftMutableTraits *oslift_mutable_traits_new(UITraitCollection *base) {
 	OsliftMutableTraits *traits = [[OsliftMutableTraits alloc] init];
 	traits->_current = [base retain];
+	return traits;
+}
+
+// The collection a block makes, starting from base.
+static UITraitCollection *build(UITraitCollection *base, void (^mutations)(id)) {
+	OsliftMutableTraits *traits = oslift_mutable_traits_new(base);
 	if (mutations) {
 		mutations(traits);
 	}

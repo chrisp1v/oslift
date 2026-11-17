@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
+#include <pthread.h>
 #include <sys/ucontext.h>
 #include <unistd.h>
 
@@ -224,6 +225,27 @@ static void report_null_call(Out *o, char *buf, uint64_t lr) {
 	flush(o, buf);
 }
 
+// A report that has not finished in this long ends the process with the signal it was reporting.
+// Naming an address can take a lock the faulting thread already holds (swift_getTypeName under
+// OSLIFT_FAULT_TYPENAMES did, in a fault inside the Swift runtime), and then the crash became a
+// frozen app with nothing in the log past the registers.
+#define REPORT_SECONDS 2
+
+static volatile sig_atomic_t reported_signal;
+
+static void report_deadline(int alarm_signal) {
+	(void)alarm_signal;
+	static const char said[] = "[oslift]   (report stopped: it did not finish in time)\n";
+	write(STDERR_FILENO, said, sizeof(said) - 1);
+	restore_defaults();
+	sigset_t pending;
+	sigemptyset(&pending);
+	sigaddset(&pending, reported_signal);
+	pthread_sigmask(SIG_UNBLOCK, &pending, NULL);
+	raise(reported_signal);
+	_exit(128 + reported_signal);
+}
+
 static void oslift_fault(int sig, siginfo_t *info, void *context) {
 	// A second fatal signal while the first is being reported goes straight through: describing a
 	// register asks what is at an address that was only a register a moment ago, a runtime handed
@@ -236,6 +258,12 @@ static void oslift_fault(int sig, siginfo_t *info, void *context) {
 		return;
 	}
 	reporting = 1;
+	reported_signal = sig;
+	struct sigaction deadline;
+	memset(&deadline, 0, sizeof(deadline));
+	deadline.sa_handler = report_deadline;
+	sigaction(SIGALRM, &deadline, NULL);
+	alarm(REPORT_SECONDS);
 
 	char buf[REPORT_BUFFER];
 	Out o = {buf, buf + sizeof(buf)};

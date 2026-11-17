@@ -307,7 +307,12 @@ def main():
         print(f"{len(used)} selector(s) named across {binaries} binary(ies) in the app")
 
     headers = []
-    for root, _, files in os.walk(os.path.join(sdk, "System", "Library", "Frameworks")):
+    # followlinks: from the iOS 26 SDKs on, WebKit, JavaScriptCore, SafariServices,
+    # AuthenticationServices and BrowserKit are symlinks into System/Cryptexes, and a walk that
+    # does not follow them leaves out every method they add -- Goodnotes 7.1.36's text documents
+    # died on -[WKWebViewConfiguration setWritingToolsBehavior:], which the table never had.
+    for root, _, files in os.walk(os.path.join(sdk, "System", "Library", "Frameworks"),
+                                  followlinks=True):
         headers += [os.path.join(root, n) for n in files if n.endswith(".h")]
     newer, replaced, unmapped = [], [], []
     for header in headers:
