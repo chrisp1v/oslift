@@ -43,7 +43,11 @@ both answer a UIBarButtonItemAppearance, while `-[AVAudioPlayerNode play]` and
 import argparse, os, re, struct, subprocess, sys
 
 # A property or method carrying this, with a version past the device's, is the newer entry point.
-AVAILABLE = re.compile(r"API_AVAILABLE\s*\(([^)]*)\)")
+# Balanced one level deep: `API_AVAILABLE(macos(14.0), ios(17.0))` lists macOS first in most of
+# the SDK's headers, and a capture that stopped at the first `)` saw only `macos(14.0` -- no iOS
+# version, so the declaration was left out (+[WKWebsiteDataStore dataStoreForIdentifier:] among
+# them, which the Claude app sends and died on).
+AVAILABLE = re.compile(r"API_AVAILABLE\s*\(((?:[^()]|\([^()]*\))*)\)")
 # The older declaration, naming the newer one in its first argument. The text is free-form -- a
 # selector, a property, `-[Class selector]`, a Swift name or a sentence -- and only a selector of
 # the same class is used.

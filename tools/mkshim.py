@@ -102,7 +102,7 @@ SHIM_SOURCES = ("runtime.c", "swift_witness_patch.c", "layer_binds.c", "layer_he
                 "addr_describe.c", "standin_report.c", "decrypted_dump.c",
                 "metal_language.x", "metal_probe.m", "ui_dump.m",
                 "metal_drawable.x", "objc_standins.x", "frozen_witnesses.c",
-                "layout_fixups.c", "code_dump.c", "hang_report.c")
+                "layout_fixups.c", "code_dump.c", "hang_report.c", "observation_bridge.m")
 SOURCE_EXTS = (".c", ".m", ".x", ".S", ".swift")
 
 # Requirement descriptors are left undefined so they bind to absolute 0 through the resolveSymbol

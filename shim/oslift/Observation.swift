@@ -318,11 +318,16 @@ internal enum _OsliftViewInvalidation {
 	private typealias IsValid = @convention(c) (UnsafeRawPointer) -> Bool
 	private typealias Invalidate = @convention(c) (UInt32) -> Void
 
+	private typealias GraphOf = @convention(c) (UnsafeRawPointer) -> UnsafeRawPointer?
+	private typealias InvalidateAll = @convention(c) (UnsafeRawPointer) -> Void
+
 	private struct Graph {
 		let current: GetCurrent
 		let subgraph: GetSubgraph
 		let isValid: IsValid
 		let invalidate: Invalidate
+		let graphOf: GraphOf
+		let invalidateAll: InvalidateAll
 	}
 
 	private static let graph: Graph? = {
@@ -331,11 +336,27 @@ internal enum _OsliftViewInvalidation {
 		      let current = dlsym(ag, "AGGraphGetCurrentAttribute"),
 		      let subgraph = dlsym(ag, "AGGraphGetAttributeSubgraph"),
 		      let isValid = dlsym(ag, "AGSubgraphIsValid"),
-		      let invalidate = dlsym(ag, "AGGraphInvalidateValue") else { return nil }
+		      let invalidate = dlsym(ag, "AGGraphInvalidateValue"),
+		      let graphOf = dlsym(ag, "AGSubgraphGetGraph"),
+		      let invalidateAll = dlsym(ag, "AGGraphInvalidateAllValues") else { return nil }
 		return Graph(current: unsafeBitCast(current, to: GetCurrent.self),
 		             subgraph: unsafeBitCast(subgraph, to: GetSubgraph.self),
 		             isValid: unsafeBitCast(isValid, to: IsValid.self),
-		             invalidate: unsafeBitCast(invalidate, to: Invalidate.self))
+		             invalidate: unsafeBitCast(invalidate, to: Invalidate.self),
+		             graphOf: unsafeBitCast(graphOf, to: GraphOf.self),
+		             invalidateAll: unsafeBitCast(invalidateAll, to: InvalidateAll.self))
+	}()
+
+	private typealias NeedsUpdate = @convention(c) () -> Void
+	private static let needsUpdate: NeedsUpdate? = {
+		dlsym(UnsafeMutableRawPointer(bitPattern: -2), "oslift_observation_needs_update")
+		    .map { unsafeBitCast($0, to: NeedsUpdate.self) }
+	}()
+
+	private typealias Outer = @convention(c) () -> UInt32
+	private static let outerAttribute: Outer? = {
+		dlsym(UnsafeMutableRawPointer(bitPattern: -2), "oslift_observed_body_attribute")
+		    .map { unsafeBitCast($0, to: Outer.self) }
 	}()
 
 	private static let tracing: Bool = {
@@ -348,16 +369,17 @@ internal enum _OsliftViewInvalidation {
 
 	nonisolated(unsafe) private static var probes = 0
 	nonisolated(unsafe) private static var inUpdate = 0
+	nonisolated(unsafe) private static var appModelStacks = 0
 
 	static func record(_ keyPath: AnyKeyPath, _ context: _ObservationContext) {
 		if tracing {
 			probes += 1
 			let current = graph.map { $0.current() } ?? 0
 			if current != none { inUpdate += 1 }
-			if probes <= 8 || probes % 500 == 0 {
+			if probes <= 8 || probes % 50 == 0 || (current != none && inUpdate <= 20) {
 				fputs("[oslift] observation: access #\(probes) \(keyPath) on \(pthread_main_np() != 0 ? "main" : "a background thread"), attribute \(current); \(inUpdate) so far inside an update\n", stderr)
 			}
-			if probes <= 3 {
+			if probes < 3000 && appModelStacks < 4 {
 				// The images on the stack, innermost first: inside a body evaluation they include
 				// AttributeGraph and SwiftUI's update.
 				var frames = [UnsafeMutableRawPointer?](repeating: nil, count: 48)
@@ -371,11 +393,23 @@ internal enum _OsliftViewInvalidation {
 						images.append("\(image)+0x\(String(offset, radix: 16))")
 					}
 				}
-				fputs("[oslift] observation: stack \(images.joined(separator: " "))\n", stderr)
+				let joined = images.joined(separator: " ")
+				if strstr(joined, "AttributeGraph") != nil {
+					appModelStacks += 1
+					typealias Subgraph = @convention(c) () -> UnsafeRawPointer?
+					let ag = dlopen("/System/Library/PrivateFrameworks/AttributeGraph.framework/AttributeGraph", RTLD_NOLOAD | RTLD_LAZY)
+					let sub = ag.flatMap { dlsym($0, "AGSubgraphGetCurrent") }.flatMap { unsafeBitCast($0, to: Subgraph.self)() }
+					fputs("[oslift] observation: in-graph read \(keyPath), attribute \(current), subgraph \(String(describing: sub)): \(joined)\n", stderr)
+				}
 			}
 		}
 		guard pthread_main_np() != 0, let graph else { return }
-		let attribute = graph.current()
+		var attribute = graph.current()
+		// SwiftUI 16.5 evaluates a body with the update cleared; the pack's bridge
+		// (shim/observation_bridge.c) keeps the attribute that was current before.
+		if attribute == none, let outer = outerAttribute {
+			attribute = outer()
+		}
 		guard attribute != none, attribute != 0, let sub = graph.subgraph(attribute) else { return }
 		context.addView(attribute, Subgraph(sub), for: keyPath)
 		if tracing {
@@ -386,12 +420,17 @@ internal enum _OsliftViewInvalidation {
 	static func invalidate(_ views: [UInt32: Subgraph]) {
 		guard !views.isEmpty, let graph else { return }
 		DispatchQueue.main.async {
+			// The whole graph each view belongs to: an attribute invalidated alone is not
+			// recomputed by 16.5's update, the graph's values all invalidated are.
+			var graphs = Set<UnsafeRawPointer>()
 			for (attribute, subgraph) in views where graph.isValid(subgraph.ref) {
-				graph.invalidate(attribute)
+				if let g = graph.graphOf(subgraph.ref) { graphs.insert(g) }
 				if tracing {
 					fputs("[oslift] observation: invalidated attribute \(attribute)\n", stderr)
 				}
 			}
+			for g in graphs { graph.invalidateAll(g) }
+			if !graphs.isEmpty { needsUpdate?() }
 		}
 	}
 }

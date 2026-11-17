@@ -33,8 +33,22 @@
 // OSLIFT_ALIAS: _$s14osliftforwards14OsliftBindableVMn _$s7SwiftUI8BindableVMn
 // OSLIFT_ALIAS: _$s14osliftforwards14OsliftBindableVMa _$s7SwiftUI8BindableVMa
 // OSLIFT_ALIAS: _$s7SwiftUI4ViewP14osliftforwardsE27osliftObservableEnvironmentyQrqd__SgRld__C11Observation0F0Rd__lFQOMQ _$s7SwiftUI4ViewPAAE11environmentyQrqd__SgRld__C11Observation10ObservableRd__lFQOMQ
+import Darwin
 import Observation
 import SwiftUI
+
+// OSLIFT_TRACE_OBSERVATION=1: what AttributeGraph says is being evaluated when a modifier is built.
+private func osliftProbeAttribute(_ what: String) {
+	guard getenv("OSLIFT_TRACE_OBSERVATION")?.pointee == 0x31 else { return }
+	typealias Current = @convention(c) () -> UInt32
+	let ag = dlopen("/System/Library/PrivateFrameworks/AttributeGraph.framework/AttributeGraph", RTLD_NOLOAD | RTLD_LAZY)
+	let current = ag.flatMap { dlsym($0, "AGGraphGetCurrentAttribute") }.map { unsafeBitCast($0, to: Current.self)() }
+	typealias Subgraph = @convention(c) () -> UnsafeRawPointer?
+	typealias GraphOf = @convention(c) (UnsafeRawPointer) -> UnsafeRawPointer?
+	let subgraph = ag.flatMap { dlsym($0, "AGSubgraphGetCurrent") }.flatMap { unsafeBitCast($0, to: Subgraph.self)() }
+	let graph = subgraph.flatMap { s in ag.flatMap { dlsym($0, "AGSubgraphGetGraph") }.flatMap { unsafeBitCast($0, to: GraphOf.self)(s) } }
+	fputs("[oslift] observation: building \(what), current attribute \(current.map(String.init) ?? "?"), subgraph \(String(describing: subgraph)), graph \(String(describing: graph))\n", stderr)
+}
 
 // ---- the environment ----
 
@@ -79,7 +93,8 @@ extension Environment where Value: AnyObject & Observable {
 extension View {
 	@_silgen_name("$s7SwiftUI4ViewPAAE11environmentyQrqd__SgRld__C11Observation10ObservableRd__lF")
 	public func osliftObservableEnvironment<T: AnyObject & Observable>(_ object: T?) -> some View {
-		environment(\EnvironmentValues.[osliftObservable: OsliftObservableID<T>()], object)
+		osliftProbeAttribute("environment(\(T.self))")
+		return environment(\EnvironmentValues.[osliftObservable: OsliftObservableID<T>()], object)
 	}
 }
 

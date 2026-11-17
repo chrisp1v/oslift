@@ -10,6 +10,8 @@
 // OSLIFT_PROVIDES: _$s7SwiftUI5ImageVyAC21DeveloperToolsSupport0C8ResourceVcfC
 // OSLIFT_PROVIDES: _$s7SwiftUI5ColorVyAC21DeveloperToolsSupport0C8ResourceVcfC
 // OSLIFT_PROVIDES: _$s7SwiftUI5LabelVA2A4TextVRszAA5ImageVRs_rlE_5imageACyAeGGqd___21DeveloperToolsSupport0E8ResourceVtcSyRd__lufC
+// OSLIFT_PROVIDES: _$s21DeveloperToolsSupport13ImageResourceV2eeoiySbAC_ACtFZ
+// OSLIFT_PROVIDES: _$s21DeveloperToolsSupport13ColorResourceV2eeoiySbAC_ACtFZ
 import SwiftUI
 import UIKit
 
@@ -73,4 +75,22 @@ public func osliftLabelFromResource<S: StringProtocol>(
 	} icon: {
 		SwiftUI.Image(r.name, bundle: r.bundle)
 	}
+}
+
+// ImageResource and ColorResource are Equatable: the same name in the same bundle. Both values are
+// borrowed, by address.
+private func osliftResourcesEqual(_ a: UnsafeRawPointer, _ b: UnsafeRawPointer) -> Bool {
+	let stride = MemoryLayout<String>.stride
+	return a.load(as: String.self) == b.load(as: String.self) &&
+	    a.load(fromByteOffset: stride, as: Bundle.self) === b.load(fromByteOffset: stride, as: Bundle.self)
+}
+
+@_silgen_name("$s21DeveloperToolsSupport13ImageResourceV2eeoiySbAC_ACtFZ")
+public func osliftImageResourceEqual(_ a: UnsafeRawPointer, _ b: UnsafeRawPointer) -> Bool {
+	osliftResourcesEqual(a, b)
+}
+
+@_silgen_name("$s21DeveloperToolsSupport13ColorResourceV2eeoiySbAC_ACtFZ")
+public func osliftColorResourceEqual(_ a: UnsafeRawPointer, _ b: UnsafeRawPointer) -> Bool {
+	osliftResourcesEqual(a, b)
 }
