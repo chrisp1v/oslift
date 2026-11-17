@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.oslift.liftd</string>
+	<!-- Hooks dyld in the apps the SpringBoard half launched suspended, then resumes them.
+	     Must be root: it needs task_for_pid and to write another process's text. -->
+	<key>ProgramArguments</key>
+	<array>
+		<string>/var/jb/usr/libexec/oslift_liftd</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<!-- If it dies while an app is suspended, that app waits for the restart rather than
+	     hanging forever. -->
+	<key>KeepAlive</key>
+	<true/>
+	<key>UserName</key>
+	<string>root</string>
+	<key>ProcessType</key>
+	<string>Interactive</string>
+</dict>
+</plist>

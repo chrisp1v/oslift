@@ -1,0 +1,75 @@
+objc[43047]: Class _TtC34HandwritingSynthesisAppleResourcesP33_70C177FA8BE5DF759397A792A174567412BundleFinder is implemented in both /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Frameworks/HandwritingSynthesis_1A9B76625A00955D_PackageProduct.framework/HandwritingSynthesis_1A9B76625A00955D_PackageProduct (0x111854fe8) and /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes (0x10e662640). One of the two will be used. Which one is undefined.
+objc[43047]: Class _TtC20HandwritingSynthesis26HWSHandwritingStyleService is implemented in both /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Frameworks/HandwritingSynthesis_1A9B76625A00955D_PackageProduct.framework/HandwritingSynthesis_1A9B76625A00955D_PackageProduct (0x111854b78) and /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes (0x10e662eb0). One of the two will be used. Which one is undefined.
+objc[43047]: Class _TtC20HandwritingSynthesis33HWSHandwritingStyleServiceFactory is implemented in both /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Frameworks/HandwritingSynthesis_1A9B76625A00955D_PackageProduct.framework/HandwritingSynthesis_1A9B76625A00955D_PackageProduct (0x111854c40) and /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes (0x10e662f78). One of the two will be used. Which one is undefined.
+objc[43047]: Class _TtC20HandwritingSynthesis19NoopEnrichedStorage is implemented in both /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Frameworks/HandwritingSynthesis_1A9B76625A00955D_PackageProduct.framework/HandwritingSynthesis_1A9B76625A00955D_PackageProduct (0x111854cd8) and /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes (0x10e663010). One of the two will be used. Which one is undefined.
+objc[43047]: Class _TtC20HandwritingSynthesis39PredefinedHWSHandwritingStyleRepository is implemented in both /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Frameworks/HandwritingSynthesis_1A9B76625A00955D_PackageProduct.framework/HandwritingSynthesis_1A9B76625A00955D_PackageProduct (0x111854d70) and /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes (0x10e6630a8). One of the two will be used. Which one is undefined.
+2026-10-24 17:47:36.944 Goodnotes[43047:620564] [Juice] Initialising in process: Goodnotes...
+[oslift] shim loaded at 0x1109b0000
+[oslift] runtime image /usr/lib/swift/libswiftCore.dylib base 0x1b14d3000, scanning 0x1b14d9010..0x1b1936660 (4576848 bytes)
+[oslift] relaxed witness requirement check at 0x1b189ba7c -> 0x1b189ba20
+[oslift] requirement loop kind check at 0x1b18c10bc
+[oslift] type lookup error routed to the unresolved path at 0x1b18c13cc -> 0x1b18c1440
+[oslift] type lookup error routed to the unresolved path at 0x1b18c1ef0 -> 0x1b18c1f00
+[oslift] type lookup error routed to the unresolved path at 0x1b18c20dc -> 0x1b18c2140
+[oslift] __StaticArrayStorage metadata cloned from __ContiguousArrayStorageBase: 168 bytes, address point 24
+[oslift] array bridge hooked, original at 0x111230000
+[oslift] _$s7SwiftUI15PreviewModifierMp refines nothing this shim could read a class constraint from
+[oslift] $s7SwiftUI5ImageV9WidgetKitE27widgetAccentedRenderingModeyQrAD0dghI0VSgFQOMQ: the copy is 2902681728 bytes from the context it belongs to it has to point at, which a 32-bit relative pointer cannot reach
+[oslift] $s7SwiftUI5ImageV9WidgetKitE27widgetAccentedRenderingModeyQrAD0dghI0VSgFQOMQ: the copy is 2902642972 bytes from the context it belongs to it has to point at, which a 32-bit relative pointer cannot reach
+[oslift] $s7SwiftUI5ImageV9WidgetKitE27widgetAccentedRenderingModeyQrAD0dghI0VSgFQOMQ: the copy is 2902543144 bytes from the context it belongs to it has to point at, which a 32-bit relative pointer cannot reach
+[oslift] $s7SwiftUI5ImageV9WidgetKitE27widgetAccentedRenderingModeyQrAD0dghI0VSgFQOMQ: the copy is 2902549992 bytes from the context it belongs to it has to point at, which a 32-bit relative pointer cannot reach
+[oslift] $s7SwiftUI5ImageV9WidgetKitE27widgetAccentedRenderingModeyQrAD0dghI0VSgFQOMQ stays null: none of its 4 candidate donor(s) could be copied, so a name that refers to it still resolves to nothing
+[oslift] $s9MetricKit0A7ManagerC13metricReportsQrvpQOMQ: the copy is 4826496992 bytes from the context it belongs to it has to point at, which a 32-bit relative pointer cannot reach
+[oslift] $s9MetricKit0A7ManagerC13metricReportsQrvpQOMQ: the copy is 2902681472 bytes from the context it belongs to it has to point at, which a 32-bit relative pointer cannot reach
+[oslift] $s9MetricKit0A7ManagerC13metricReportsQrvpQOMQ: the copy is 2902642716 bytes from the context it belongs to it has to point at, which a 32-bit relative pointer cannot reach
+[oslift] $s9MetricKit0A7ManagerC13metricReportsQrvpQOMQ: the copy is 2902542888 bytes from the context it belongs to it has to point at, which a 32-bit relative pointer cannot reach
+[oslift] $s9MetricKit0A7ManagerC13metricReportsQrvpQOMQ stays null: none of its 4 candidate donor(s) could be copied, so a name that refers to it still resolves to nothing
+[oslift] $s9MetricKit0A7ManagerC17diagnosticReportsQrvpQOMQ: the copy is 4826496736 bytes from the context it belongs to it has to point at, which a 32-bit relative pointer cannot reach
+[oslift] $s9MetricKit0A7ManagerC17diagnosticReportsQrvpQOMQ: the copy is 2902681216 bytes from the context it belongs to it has to point at, which a 32-bit relative pointer cannot reach
+[oslift] $s9MetricKit0A7ManagerC17diagnosticReportsQrvpQOMQ: the copy is 2902642460 bytes from the context it belongs to it has to point at, which a 32-bit relative pointer cannot reach
+[oslift] $s9MetricKit0A7ManagerC17diagnosticReportsQrvpQOMQ: the copy is 2902542632 bytes from the context it belongs to it has to point at, which a 32-bit relative pointer cannot reach
+[oslift] $s9MetricKit0A7ManagerC17diagnosticReportsQrvpQOMQ stays null: none of its 4 candidate donor(s) could be copied, so a name that refers to it still resolves to nothing
+2026-10-24 17:47:37.215 Goodnotes[43047:620564] [Bugsnag] [INFO] Last run terminated unexpectedly; possible Out Of Memory.
+2026-10-24 17:47:37.287 Goodnotes[43047:620593] [Bugsnag] [WARN] Failed to send sessions: Error Domain=NSURLErrorDomain Code=-1009 "Es besteht anscheinend keine Verbindung zum Internet." UserInfo={_kCFStreamErrorCodeKey=50, NSUnderlyingError=0x281391290 {Error Domain=kCFErrorDomainCFNetwork Code=-1009 "(null)" UserInfo={_kCFStreamErrorDomainKey=1, _kCFStreamErrorCodeKey=50, _NSURLErrorNWResolutionReportKey=Resolved 0 endpoints in 1ms using unknown from cache, _NSURLErrorNWPathKey=unsatisfied (No network route)}}, _NSURLErrorFailingURLSessionTaskErrorKey=LocalUploadTask <49CC5749-4688-4B0E-AB9C-6D36CFE11A6D>.<1>, _NSURLErrorRelatedURLSessionTaskErrorKey=(
+    "LocalUploadTask <49CC5749-4688-4B0E-AB9C-6D36CFE11A6D>.<1>"
+), NSLocalizedDescription=Es besteht anscheinend keine Verbindung zum Internet., NSErrorFailingURLStringKey=https://sessions.bugsnag.com/, NSErrorFailingURLKey=https://sessions.bugsnag.com/, _kCFStreamErrorDomainKey=1}
+[oslift] associated type named in a mangled name for type 0x0 has no descriptor on this OS; substituting
+[oslift] missing associated type answered with any Error (default) (0x20978fdb0)
+[oslift] associated type for type 0x11321b488 has no descriptor on this OS; substituting
+[oslift] missing associated type answered with any Error (default) (0x20978fdb0)
+[oslift] associated type for type 0x11321b2c0 has no descriptor on this OS; substituting
+[oslift] missing associated type answered with any Error (default) (0x20978fdb0)
+[oslift] associated type for type 0x1131ee950 has no descriptor on this OS; substituting
+[oslift] missing associated type answered with any Error (default) (0x20978fdb0)
+[oslift] associated type for type 0x1131ea960 has no descriptor on this OS; substituting
+[oslift] missing associated type answered with any Error (default) (0x20978fdb0)
+[oslift] associated type for type 0x1132297a0 has no descriptor on this OS; substituting
+[oslift] missing associated type answered with any Error (default) (0x20978fdb0)
+[oslift] associated type for type 0x113248cc8 has no descriptor on this OS; substituting
+[oslift] missing associated type answered with any Error (default) (0x20978fdb0)
+[oslift] associated type for type 0x11323bc50 has no descriptor on this OS; substituting
+[oslift] missing associated type answered with any Error (default) (0x20978fdb0)
+[oslift] associated type for type 0x11323ba38 has no descriptor on this OS; substituting
+[oslift] missing associated type answered with the app's own witness (0x20b5a4550)
+[oslift] the array bridge replacement is live
+[oslift] associated type for type 0x1131f0a00 has no descriptor on this OS; substituting
+[oslift] missing associated type answered with any Error (default) (0x20978fdb0)
+[oslift] associated type for type 0x1164f07a8 has no descriptor on this OS; substituting
+[oslift] missing associated type answered with any Error (default) (0x20978fdb0)
+[oslift] associated type for type 0x1131f3760 has no descriptor on this OS; substituting
+[oslift] missing associated type answered with any Error (default) (0x20978fdb0)
+[oslift] associated conformance for type 0x1164f10c8 has no descriptor on this OS; substituting
+[oslift] associated conformance answered with 0x20b59ea08
+[oslift] associated type for type 0x113249588 has no descriptor on this OS; substituting
+[oslift] missing associated type answered with any Error (default) (0x20978fdb0)
+[oslift] associated type for type 0x113194450 has no descriptor on this OS; substituting
+[oslift] missing associated type answered with any Error (default) (0x20978fdb0)
+[oslift] a statically laid out array reached the bridge replacement
+[oslift] associated type for type 0x1132229f8 has no descriptor on this OS; substituting
+[oslift] missing associated type answered with any Error (default) (0x20978fdb0)
+[oslift] a name this demangler cannot parse was rewritten to So8NSCoding_p, which resolved
+2026-10-24 17:47:39.055 Goodnotes[43047:620599] -canOpenURL: failed for URL: "msauthv2://broker" - error: "Der Vorgang konnte nicht abgeschlossen werden. (OSStatus-Fehler -10814.)"
+2026-10-24 17:47:39.062 Goodnotes[43047:620564] Could not load the "newDocumentPopover/flashcards" image referenced from a nib in the bundle with identifier "gn6app.GN6AppLibraryUI.resources"
+2026-10-24 17:47:39.062 Goodnotes[43047:620564] Could not load the "selector_selected" image referenced from a nib in the bundle with identifier "gn6app.GN6AppLibraryUI.resources"
+2026-10-24 17:47:39.063 Goodnotes[43047:620564] Could not load the "irregularsize/thumbnail_star_mini" image referenced from a nib in the bundle with identifier "gn6app.GN6AppLibraryUI.resources"
+2026-10-24 17:47:39.063 Goodnotes[43047:620564] Could not load the "optionlist" image referenced from a nib in the bundle with identifier "gn6app.GN6AppLibraryUI.resources"

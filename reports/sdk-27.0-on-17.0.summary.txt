@@ -1,0 +1,301 @@
+The iphoneos27.0 SDK's gap on iOS 17.0 (21A329), as mklayer answers it on the phone
+tools/scoreboard.py, 2026-11-08; mklayer of tree e533af0, run on the phone, against the pack build/oslift/liboslift.dylib, with each table build/oslift has
+worklist build/sdk/27.0/worklist.json (SDK build 24A430); baseline baseline/ios-17.0-full.json.gz
+gap: 393,987 symbols the SDK exports and the OS lacks, from 514 libraries (--with-mangled would add 72,831 USR manglings that are no export)
+--libs 739 install names, --imports 419,330 exports
+
+== mklayer on the phone
+  phase pack dlopen          0.16 s
+  phase gap + provided-by    0.88 s
+  phase libs dlopen          1.16 s
+  phase aliases + protos     2.50 s
+  phase demangle             0.90 s
+  phase sort                 0.07 s
+  phase measure              1.46 s
+  phase opaque donors        5.16 s
+  phase throws               0.39 s
+  phase sdk conformances     0.03 s
+  phase conformances         1.45 s
+  phase imports kept         0.33 s
+  phase emit + sign          0.71 s
+  phase write                0.25 s
+  phase report               0.41 s
+  15.86 s in all, peak memory 599.1 MB
+
+== outcomes: 393,987 symbols
+  answers             81,427   20.7%
+    standin                     37,645    9.6%
+    conformance                 29,831    7.6%
+    protocol                     8,914    2.3%
+    enum-tag                     1,445    0.4%
+    opaque-self                  1,020    0.3%
+    opaque-donor                   890    0.2%
+    pack                           820    0.2%
+    insert-parameter               556    0.1%
+    drop-parameter                 194    0.0%
+    alias                           77    0.0%
+    shuffle                         12    0.0%
+    equivalent                       8    0.0%
+    os-moved                         6    0.0%
+    memberwise                       5    0.0%
+    drop-optional                    2    0.0%
+    opaque-concrete                  2    0.0%
+  typed defaults     131,790   33.5%
+    default:zero                60,264   15.3%
+    default:standin             24,378    6.2%
+    default:error               12,349    3.1%
+    default:metadata             8,289    2.1%
+    default:self                 6,375    1.6%
+    default:string               5,342    1.4%
+    default:empty-array          4,250    1.1%
+    default:float                3,391    0.9%
+    default:nil                  3,319    0.8%
+    default:own-name               970    0.2%
+    default:empty-dictionary       800    0.2%
+    default:name                   596    0.2%
+    default:empty-set              580    0.1%
+    default:init                   256    0.1%
+    default:literal                250    0.1%
+    default:empty                  235    0.1%
+    default:receiver                93    0.0%
+    default:text                    34    0.0%
+    default:equal                   14    0.0%
+    default:defaultValue             5    0.0%
+  fallbacks          180,770   45.9%
+    zero-data                   84,635   21.5%
+    stub-report                 74,545   18.9%
+    objc-nil                    10,928    2.8%
+    null                         7,082    1.8%
+    asyncptr                     3,355    0.9%
+    stub-abort                     225    0.1%
+
+== hazards: 32,803 symbols
+  result-unknown                  24,092
+  null-witness-table               5,317
+  indirect-result                  2,763
+  async                              450
+  null-metadata                      151
+  requirements-unknown                27
+  requirements-arity                   3
+
+== by shape: what each kind of symbol gets
+  shape                       symbols   answer    typed  fallback   hazards  most common outcomes
+  property getter              40,764     0.3%    82.3%     17.4%     7,097  default:zero 15,099, stub-report 7,074, default:standin 5,470
+  static getter                 9,210     0.2%    88.0%     11.8%     1,084  default:standin 4,673, stub-report 1,083, default:zero 797
+  initializer                  14,505     2.1%    77.2%     20.6%     2,992  default:standin 6,989, default:error 3,709, stub-report 2,992
+  function                     47,643     0.8%    80.2%     19.0%     9,053  default:zero 22,423, stub-report 9,053, default:error 5,894
+  other accessor               17,741     0.1%    98.0%      1.9%       329  default:zero 16,823, stub-report 329, default:standin 185
+  modifier (some result)        1,723    28.9%     0.6%     70.5%     1,215  stub-report 1,212, opaque-self 484, default:error 10
+  async                         6,502     1.7%    43.5%     54.8%       432  asyncptr 3,355, default:error 2,253, default:zero 328
+  type/conformance record     196,669    40.7%    10.0%     49.3%    10,601  zero-data 84,635, standin 37,645, conformance 29,831
+  C/ObjC                       59,230     0.0%     1.3%     98.7%         0  stub-report 47,539, objc-nil 10,928, default:own-name 714
+
+== by module: the 50 with the largest gap, of 532
+  module                              symbols   answer    typed  fallback   hazards  most common fallbacks
+  SwiftUICore                          45,535    24.8%    35.4%     39.8%     7,172  zero-data 11,711, stub-report 6,066
+  FinanceKit                           27,874    21.7%    46.8%     31.5%     1,542  zero-data 6,412, stub-report 1,383
+  RealityFoundation                    16,938    21.7%    43.6%     34.7%     1,245  zero-data 4,193, stub-report 1,035
+  USDKit                               16,815    19.5%    51.1%     29.4%     1,501  zero-data 3,230, stub-report 1,278
+  AppIntents                           12,883    22.5%    32.7%     44.8%     2,679  zero-data 3,216, stub-report 2,232
+  libMIPCSdk.dylib                     12,856     0.0%     0.0%    100.0%         0  stub-report 12,856
+  ImageIO                              11,790    10.7%    29.0%     60.3%       280  stub-report 5,499, zero-data 1,603
+  _CoreSpotlight_FoundationModels      11,175    37.2%    40.7%     22.1%       133  zero-data 2,254, stub-report 127
+  Network                              11,068    21.0%    32.7%     46.3%     1,558  stub-report 2,361, zero-data 2,088
+  Vision                               10,370    30.3%    39.6%     30.1%       326  zero-data 2,729, stub-report 330
+  SwiftUI                               9,417    32.6%    26.5%     40.9%     1,228  zero-data 2,843, stub-report 866
+  PassKitCore                           7,156    10.9%    17.9%     71.1%       212  stub-report 3,000, objc-nil 948
+  ShaderGraph                           6,993    18.8%    40.3%     40.9%       846  zero-data 1,716, stub-report 836
+  PassKitUI                             6,923    20.4%    33.5%     46.1%       475  zero-data 1,330, stub-report 633
+  PaperKit                              6,821    14.0%    38.7%     47.3%     1,366  zero-data 1,552, stub-report 1,197
+  UIKitCore                             6,281    17.2%    33.3%     49.5%       661  zero-data 1,075, stub-report 1,023
+  HealthKit                             5,577    24.4%    40.1%     35.6%       431  zero-data 1,113, stub-report 631
+  MusicKit                              5,368    21.2%    34.2%     44.6%       571  zero-data 1,771, stub-report 482
+  FoundationModels                      4,720    29.6%    42.8%     27.6%       223  zero-data 1,080, stub-report 136
+  Foundation                            4,354    15.5%    27.8%     56.6%       392  zero-data 2,226, stub-report 221
+  TelephonyMessagingKit                 3,521    35.6%    37.2%     27.2%       138  zero-data 835, stub-report 92
+  CoreMedia                             3,454     7.8%    17.6%     74.6%       315  stub-report 1,532, zero-data 1,045
+  ComputeGraph                          3,420    27.3%    45.2%     27.5%       154  zero-data 769, stub-report 153
+  AuthenticationServices                2,896    22.8%    40.8%     36.4%       257  zero-data 635, stub-report 233
+  WidgetKit                             2,880    26.9%    36.0%     37.1%       256  zero-data 699, stub-report 239
+  Speech                                2,816    17.9%    37.8%     44.3%       202  zero-data 759, stub-report 223
+  libARI.dylib                          2,799     0.0%     0.0%    100.0%         0  stub-report 2,799
+  EnergyKit                             2,503    25.6%    37.6%     36.7%       177  zero-data 580, stub-report 156
+  ManagedSettings                       2,397    18.9%    30.8%     50.3%       298  zero-data 909, stub-report 234
+  SoundAnalysis                         2,354    27.2%    42.6%     30.2%       134  zero-data 516, stub-report 128
+  ImmersiveMediaSupport                 2,269    17.0%    40.7%     42.4%        95  zero-data 418, null 388
+  CloudKit                              2,248    15.1%    40.3%     44.6%       221  zero-data 403, stub-report 373
+  WeatherKit                            2,182    21.9%    37.6%     40.5%       324  zero-data 592, stub-report 259
+  HomeKit                               2,168    14.9%    16.0%     69.1%        73  stub-report 1,016, zero-data 235
+  ImagePlayground                       2,052    28.8%    39.4%     31.7%        67  zero-data 498, stub-report 65
+  GroupActivities                       1,967    23.5%    35.1%     41.4%       236  zero-data 497, stub-report 217
+  SensitiveContentAnalysis              1,906    25.8%    38.2%     36.0%       143  zero-data 443, stub-report 127
+  UIKit                                 1,903    15.8%    36.8%     47.4%       266  zero-data 483, stub-report 267
+  StickerKit                            1,886    13.3%    42.5%     44.3%        94  zero-data 353, null 273
+  _MediaIntents_AppIntents              1,867    20.9%    32.5%     46.6%       331  zero-data 685, stub-report 185
+  MarketplaceKit                        1,862    31.8%    37.6%     30.6%        33  zero-data 463, asyncptr 68
+  MusicUnderstanding                    1,850    23.7%    47.4%     28.9%       183  zero-data 357, stub-report 153
+  Matter                                1,763     0.0%     0.0%    100.0%         0  objc-nil 1,744, stub-report 19
+  CoreVideo                             1,738    24.0%    40.5%     35.5%       176  zero-data 470, stub-report 143
+  FinanceKitUI                          1,681    34.7%    31.0%     34.3%       156  zero-data 313, stub-report 136
+  CoreAIRuntime                         1,661    24.9%    45.7%     29.4%       110  zero-data 385, stub-report 83
+  MediaToolbox                          1,657     1.0%     2.1%     96.9%        17  stub-report 1,559, zero-data 28
+  JavaScriptCore                        1,621     0.0%     0.0%    100.0%         0  stub-report 1,621
+  ManagedAppDistribution                1,545    28.3%    39.0%     32.6%        75  zero-data 388, stub-report 67
+  MapKit                                1,508    33.2%    26.7%     40.1%        68  zero-data 411, stub-report 99
+
+== result types behind the hazards about a result (the phone's demangler, as mklayer read them)
+
+  result-unknown: 24,092 symbols, 6,339 result types; the 40 most common
+      2,921  (none: a variable)
+      1,879  (none: a modify)
+      1,522  (none)
+      1,193  AppIntents.EntityProperty<A>
+        777  (this OS's demangler cannot read it)
+        411  AppIntents.IntentParameter<A>
+        302  (none: a unsafeMutableAddressor)
+        253  A?
+        193  __C.NSPredicate
+        166  Foundation.URL
+        139  Swift.Mirror
+        131  Any
+         92  RealityKit.__ComponentTypeRef
+         90  Coherence.CRValueObservableDifference?
+         89  Self
+         80  ManagedSettings.SettingMetadata<Swift.Bool>
+         80  Foundation.Notification
+         79  (none: a read)
+         77  Vision.ModelExecutionPriority?
+         76  UniformTypeIdentifiers.UTType
+         69  AuthenticationServices.ASImportableEditableField?
+         64  SwiftUI.Color
+         64  (success: Swift.Bool, errorMessage: Swift.String)
+         63  FinanceKit.CurrencyAmount?
+         61  SwiftUI._ViewListOutputs
+         57  Swift.UnownedSerialExecutor
+         51  AppIntents._UpdatableEntityProperty<A, B>
+         51  AppIntents._IntentUpdatableEntityProperty<A, B, C>
+         50  Vision.RequestDescriptor?
+         48  Swift.AnyObject
+         47  AppIntents.EntityProperty<Swift.String?>
+         45  AppIntents.EntityProperty<Swift.String>
+         45  __C.LNValueType
+         45  Swift.StaticString
+         42  Any?
+         41  __C.NSSet
+         39  RealityKit.Entity
+         39  Any.Type
+         37  Coherence.CRCodableVersion
+         36  SwiftUI.UnitPoint
+    of the 777 this OS cannot read, as the Mac reads them:
+          263  ()
+           81  A1
+           51  A
+           41  Network.FrameArray?
+           29  Swift.Int
+           26  Self
+           17  [(extension in Network):Network.StreamDeserializer<A, B, C>< where A: ~Swift.Copyable, C: ~Swift.Copyable, C: ~Swift.Escapable>.Step]
+           14  Network.OutboundDatagramLinkage
+           11  Network.OutboundStreamLinkage
+           10  A?
+           10  (none: a modify)
+           10  (none: a setter)
+            8  (none: a deinit)
+            6  Network.DeserializationResult
+            6  Network.PathEvaluator
+
+  indirect-result: 2,763 symbols, 374 result types; the 40 most common
+      1,210  some
+        751  A
+         56  A.Value
+         45  A1
+         45  B
+         42  A1?
+         35  A.Body
+         14  (Swift.Int) -> A
+         12  A.Index
+         11  A1.Value
+          9  B1?
+          8  A.Value?
+          7  A.Coordinator
+          7  <A where A: SwiftUI._ViewTraitKey>(A.Type) -> A.Value
+          6  A.PlatformValue?
+          5  A.InputModel
+          5  A.ModifiedOutputModel
+          5  A.T
+          5  A.Base
+          5  A1.Value?
+          5  <A>(dynamicMember: Swift.KeyPath<SwiftUI.EnvironmentValues, A>) -> A
+          5  B.Value?
+          4  A.FormatOutput
+          4  B1
+          4  A.ActorID
+          4  A.ElementType?
+          4  A.UpperProtocol
+          4  A.Metadata?
+          4  A.Size
+          4  A.Cache
+          4  A.FormatInput?
+          4  A.TransactionIdentifier
+          3  A.ValueType
+          3  A.Target
+          3  A.Summary
+          3  <A>(dynamicMember: Swift.KeyPath<A, A1>) -> A1
+          3  A.PlatformViewProvider
+          3  A.Vector
+          3  A.LowerProtocol
+          3  A.Options?
+
+  async: 225 symbols, 93 result types; the 40 most common
+         38  (this OS's demangler cannot read it)
+         24  A
+          9  A1
+          9  __C.PDFDocument
+          8  FoundationModels.TerminalAgentAction_V1?
+          6  RealityFoundation.SpatialTrackingSession.UnavailableCapabilities?
+          5  FinanceKit.MapsHeroImageResult?
+          4  A1?
+          4  some
+          4  AuthenticationServices.ASAutoFillCredentialProviderInformation?
+          3  RealityKit.MeshResource
+          3  WeatherKit.WeatherServiceFetchOptions
+          3  FinanceKit.Transaction.Icon?
+          3  A?
+          3  (__C.NSURLSessionAuthChallengeDisposition, __C.NSURLCredential?)
+          3  Foundation.URL
+          2  __C.LNValue
+          2  AppIntents.DisplayRepresentation
+          2  RealityKit.EnvironmentResource
+          2  CoreAIRuntime.NDArray?
+          2  Swift.Result<AppMigrationKit.AppContent, Swift.Error>
+          2  __C.NEHotspotHelperResponse
+          2  AppManagedFeatures.SoftwareUpdateRequirement?
+          2  (provider: AuthenticationServices.ASAutoFillCredentialProviderInformation, kind: __C.ASGeneratedPasswordKind)?
+          2  __C.UITargetedPreview
+          2  __C.WKNavigationActionPolicy
+          2  __C.WKNavigationResponsePolicy
+          2  A.Reader
+          2  A.Writer
+          2  A.Snapshot?
+          2  CloudKit.CKSyncEngine.SendChangesOptions
+          2  ([__C.QLToolbarButton], [Swift.String])
+          2  (Swift.UInt, __C.QLPreviewItemEditedCopy?)
+          2  A.Element
+          2  __C.CSSearchableItem
+          1  AppIntents.IntentDialog
+          1  A.DefaultValue?
+          1  A.AppContext?
+          1  RealityKit.Material
+          1  (Swift.String, ActivityKit.ActivityAuthorizationInfo.ActivityAuthorizationStatus)?
+    of the 38 this OS cannot read, as the Mac reads them:
+           11  A
+           11  ()
+            4  Foundation.Data
+            3  Swift.String
+            2  A1
+            1  __C.SecIdentityRef
+            1  __C.SecCertificateRef
+            1  A1?
+            1  A?
+            1  (result: Swift.Result<A, B>, decision: Network.NetworkActorSystem.Session.ActivationToken)
+            1  A.Element?
+            1  Swift.Result<A, B>

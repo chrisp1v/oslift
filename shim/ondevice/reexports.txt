@@ -1,0 +1,37 @@
+# Gap symbols this OS answers under another name. Data, not code: the layer publishes each as a
+# re-export in its export trie, so dyld resolves it to the real implementation at load and no
+# trampoline, slot or fixup is involved.
+#
+# Derived from what the compiled forwards in liboslift.dylib branch to -- each of these was a
+# single `b` with no body of its own, which is what makes it expressible as a name pair.
+#
+#   <symbol the app imports>  <symbol this OS has>
+
+# swift_conformsToProtocol2 and the other Swift 6 ...2 entry points are deliberately not here: the
+# pack forwards them (shim/forwards/swift_runtime_v2.c), stripping the signature of the descriptor
+# argument each takes signed, and its two type lookups are where an app's lookups reach the shim's
+# name rewriting.
+_swift_task_isCancelledWithFlags		_swift_task_isCancelled
+
+# iOS 16's runtimes added these and 15.0's lack them; each is the 15.0 function under a new name.
+# Read off the caches: 17.0's claim differs from retainAutoreleasedReturnValue only in the
+# handshake it accepts from the callee and falls back to objc_retain the same way, so both hand
+# back the object at +1, and 15.0's retainAutoreleasedReturnValue takes the handoff from thread-local
+# storage without looking at its caller. 16.5's swift_isUniquelyReferenced* send an object that is
+# not a native Swift one to dlsym(RTLD_DEFAULT, "objc_isUniquelyReferenced") and answer false when
+# that is null; 15.0's libobjc has no such function, so on 15.0 they answer what the NonObjC forms
+# do.
+_objc_claimAutoreleasedReturnValue	_objc_retainAutoreleasedReturnValue
+_swift_isUniquelyReferenced		_swift_isUniquelyReferencedNonObjC
+_swift_isUniquelyReferenced_nonNull	_swift_isUniquelyReferencedNonObjC_nonNull
+_swift_isUniquelyReferenced_nonNull_bridgeObject	_swift_isUniquelyReferencedNonObjC_nonNull_bridgeObject
+
+# iOS 18 renamed these UIKit factories; the older spelling does the same thing.
+_$s5UIKit26UIListContentConfigurationV6headerACyFZ	_$s5UIKit26UIListContentConfigurationV11plainHeaderACyFZ
+_$s5UIKit26UIListContentConfigurationV6footerACyFZ	_$s5UIKit26UIListContentConfigurationV11plainFooterACyFZ
+_$s5UIKit25UIBackgroundConfigurationV8listCellACyFZ	_$s5UIKit25UIBackgroundConfigurationV13listPlainCellACyFZ
+
+# ButtonRole.close and .confirm are iOS 26; .cancel is the nearest this OS has, and both of the
+# new roles mean a dismissing button, so both land on it.
+_$s7SwiftUI10ButtonRoleV5closeACvgZ		_$s7SwiftUI10ButtonRoleV6cancelACvgZ
+_$s7SwiftUI10ButtonRoleV7confirmACvgZ		_$s7SwiftUI10ButtonRoleV6cancelACvgZ

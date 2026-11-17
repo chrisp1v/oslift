@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- The keys are OSLiftPrefs.h's. No cell names a "defaults" domain, a "default" or a
+     "PostNotification": OSLRootListController reads and writes every key through OSLiftPrefs.c,
+     which owns the domain, the defaults and the notification, so this file cannot disagree with
+     the tweaks about any of them. The per-app groups are inserted before "diagnostics". -->
+<plist version="1.0">
+<dict>
+	<key>title</key>
+	<string>OSLift</string>
+	<key>items</key>
+	<array>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>footerText</key>
+			<string>Lets apps built for a newer iOS install and open. Turned off, apps install and open as iOS alone allows. A change applies from the next app launch, without a respring.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>label</key>
+			<string>Enabled</string>
+			<key>key</key>
+			<string>enabled</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>id</key>
+			<string>store</string>
+			<key>label</key>
+			<string>App Store</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSEditTextCell</string>
+			<key>label</key>
+			<string>Claimed iOS</string>
+			<key>key</key>
+			<string>version</string>
+			<!-- No decimal pad: it types the locale's separator, a comma in much of Europe. -->
+			<key>noAutoCorrect</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>label</key>
+			<string>Claim It for Updates</string>
+			<key>key</key>
+			<string>updates</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>id</key>
+			<string>diagnostics</string>
+			<key>label</key>
+			<string>Diagnostics</string>
+			<key>footerText</key>
+			<string>When an app does not open, report the app and its version, this iOS version, the daemon log from its launch, and /var/mobile/Library/Logs/oslift-stderr.log, where the app itself says what it could not find.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSLinkCell</string>
+			<key>label</key>
+			<string>Daemon Log</string>
+			<key>detail</key>
+			<string>OSLLogController</string>
+		</dict>
+	</array>
+</dict>
+</plist>

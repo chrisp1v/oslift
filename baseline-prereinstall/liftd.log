@@ -1,0 +1,306 @@
+started, resolveSymbol at +0x34bc0
+pid 5858 /private/var/containers/Bundle/Application/98B551E2-320E-4B6C-B006-E151066E0F2E/TrollStore.app/TrollStore: hooked and resumed
+pid 5611 /private/var/containers/Bundle/Application/1CE48741-F089-4CEE-842C-A2468EFC0645/MobileTimer.app/MobileTimer: hooked and resumed
+pid 5610 /private/var/containers/Bundle/Application/65EC8340-DEC0-4034-99EE-E04FB089CC69/Dopamine.app/Dopamine: hooked and resumed
+pid 5609 /private/var/containers/Bundle/Application/9192165C-41EA-4033-9C76-A76DA7CC68B6/Discord.app/Discord: hooked and resumed
+started, on iOS 17.0, resolveSymbol at +0x34bc0, notification-driven
+started, on iOS 17.0, resolveSymbol at +0x34bc0, notification-driven
+started, on iOS 17.0, resolveSymbol at +0x34bc0, notification-driven
+started, on iOS 17.0, resolveSymbol at +0x34bc0, notification-driven
+pid 7115 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (23 us cpu)
+pid 7115 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked and resumed
+started, on iOS 17.0, resolveSymbol at +0x34bc0, notification-driven
+pid 7193 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (28 us cpu)
+pid 7193 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked and resumed
+started, on iOS 17.0, resolveSymbol at +0x34bc0, notification-driven
+pid 7284 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (27 us cpu)
+pid 7284 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked and resumed
+started, on iOS 17.0, resolveSymbol +0x34bc0, makeSegmentsReadOnly +0x35334, notification-driven
+pid 7358 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (18 us cpu)
+pid 7358 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+started, on iOS 17.0, resolveSymbol +0x34bc0, makeSegmentsReadOnly +0x35334, notification-driven
+pid 7467 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (18 us cpu)
+pid 7467 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+started, on iOS 17.0, resolveSymbol +0x34bc0, makeSegmentsReadOnly +0x35334, notification-driven
+started, on iOS 17.0, resolveSymbol +0x34bc0, makeSegmentsReadOnly +0x35334, notification-driven
+pid 7629 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (22 us cpu)
+pid 7629 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+started, on iOS 17.0, resolveSymbol +0x34bc0, makeSegmentsReadOnly +0x35334, notification-driven
+pid 7740 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (11 us cpu)
+pid 7740 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+started, on iOS 17.0, resolveSymbol +0x34bc0, makeSegmentsReadOnly +0x35334, notification-driven
+pid 7843 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (33 us cpu)
+pid 7843 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 7912 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (19 us cpu)
+pid 7912 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 7979 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (13 us cpu)
+pid 7979 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 8043 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (16 us cpu)
+pid 8043 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 8096 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (26 us cpu)
+pid 8096 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 8203 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (17 us cpu)
+pid 8203 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 8252 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (10 us cpu)
+pid 8252 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 8295 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (19 us cpu)
+pid 8295 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+started, on iOS 17.0, resolveSymbol +0x34bc0, makeSegmentsReadOnly +0x35334, notification-driven
+pid 8554 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (25 us cpu)
+pid 8554 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 8612 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (27 us cpu)
+pid 8612 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 8708 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (25 us cpu)
+pid 8708 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 9112 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (15 us cpu)
+pid 9112 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 9127 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (20 us cpu)
+pid 9127 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 9454 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (9 us cpu)
+pid 9454 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 9524 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (19 us cpu)
+pid 9524 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 9678 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (26 us cpu)
+pid 9678 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 9710 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (31 us cpu)
+pid 9710 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 9754 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (17 us cpu)
+pid 9754 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 9806 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (17 us cpu)
+pid 9806 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 9979 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (24 us cpu)
+pid 9979 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 10073 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (25 us cpu)
+pid 10073 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 10318 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (23 us cpu)
+pid 10318 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 10394 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (25 us cpu)
+pid 10394 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 10519 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (27 us cpu)
+pid 10519 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 10603 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (21 us cpu)
+pid 10603 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 10674 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (11 us cpu)
+pid 10674 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 10745 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (19 us cpu)
+pid 10745 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 10789 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (17 us cpu)
+pid 10789 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 10841 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (22 us cpu)
+pid 10841 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 10964 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (18 us cpu)
+pid 10964 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 11081 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (15 us cpu)
+pid 11081 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 11176 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (27 us cpu)
+pid 11176 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 11222 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (16 us cpu)
+pid 11222 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 11267 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (26 us cpu)
+pid 11267 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 11387 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (13 us cpu)
+pid 11387 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 11502 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (18 us cpu)
+pid 11502 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 11557 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (18 us cpu)
+pid 11557 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 11629 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (14 us cpu)
+pid 11629 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 11685 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (20 us cpu)
+pid 11685 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 11725 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (25 us cpu)
+pid 11725 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 11765 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (25 us cpu)
+pid 11765 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 11816 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (17 us cpu)
+pid 11816 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 11918 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (30 us cpu)
+pid 11918 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 11985 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (16 us cpu)
+pid 11985 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 12015 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (18 us cpu)
+pid 12015 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 12055 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (16 us cpu)
+pid 12055 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 12081 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (25 us cpu)
+pid 12081 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 12122 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (16 us cpu)
+pid 12122 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 12162 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (26 us cpu)
+pid 12162 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 12205 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (28 us cpu)
+pid 12205 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 12240 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (26 us cpu)
+pid 12240 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 12268 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (32 us cpu)
+pid 12268 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 12296 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (18 us cpu)
+pid 12296 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 12339 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (27 us cpu)
+pid 12339 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 12396 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (17 us cpu)
+pid 12396 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 12545 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (19 us cpu)
+pid 12545 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 12607 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (19 us cpu)
+pid 12607 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 12808 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (18 us cpu)
+pid 12808 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 13012 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (27 us cpu)
+pid 13012 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 13185 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (18 us cpu)
+pid 13185 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 13690 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (17 us cpu)
+pid 13690 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 13718 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (27 us cpu)
+pid 13718 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 13882 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (17 us cpu)
+pid 13882 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 14035 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (16 us cpu)
+pid 14035 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 14055 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (22 us cpu)
+pid 14055 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 14208 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (30 us cpu)
+pid 14208 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 14391 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (17 us cpu)
+pid 14391 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 14572 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (24 us cpu)
+pid 14572 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 14767 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (25 us cpu)
+pid 14767 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 14949 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (26 us cpu)
+pid 14949 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 15134 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (17 us cpu)
+pid 15134 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 15314 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (25 us cpu)
+pid 15314 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 15666 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (31 us cpu)
+pid 15666 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 15854 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (43 us cpu)
+pid 15854 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 16059 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (30 us cpu)
+pid 16059 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 16251 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (27 us cpu)
+pid 16251 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 16476 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (26 us cpu)
+pid 16476 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 16690 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (15 us cpu)
+pid 16690 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 16910 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (26 us cpu)
+pid 16910 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 17590 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (22 us cpu)
+pid 17590 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 17981 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (17 us cpu)
+pid 17981 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 18196 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (9 us cpu)
+pid 18196 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 18613 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (20 us cpu)
+pid 18613 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 18655 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (17 us cpu)
+pid 18655 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 18730 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (17 us cpu)
+pid 18730 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 18893 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (13 us cpu)
+pid 18893 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 19303 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (17 us cpu)
+pid 19303 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 19511 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (14 us cpu)
+pid 19511 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 19999 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (18 us cpu)
+pid 19999 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 20900 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (15 us cpu)
+pid 20900 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 21128 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (18 us cpu)
+pid 21128 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 21314 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (17 us cpu)
+pid 21314 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 21775 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (18 us cpu)
+pid 21775 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 21993 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (22 us cpu)
+pid 21993 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 22156 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (13 us cpu)
+pid 22156 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 23171 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (30 us cpu)
+pid 23171 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 23251 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (19 us cpu)
+pid 23251 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 23456 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (20 us cpu)
+pid 23456 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 23731 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (24 us cpu)
+pid 23731 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 24875 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (27 us cpu)
+pid 24875 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 25347 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (26 us cpu)
+pid 25347 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 25773 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (24 us cpu)
+pid 25773 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 26190 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (5 us cpu)
+pid 26190 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 26724 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (40 us cpu)
+pid 26724 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 27155 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (27 us cpu)
+pid 27155 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 27577 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (16 us cpu)
+pid 27577 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 27993 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (17 us cpu)
+pid 27993 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 28413 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (17 us cpu)
+pid 28413 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 28839 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (16 us cpu)
+pid 28839 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 29315 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (25 us cpu)
+pid 29315 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 29734 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (13 us cpu)
+pid 29734 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 30150 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (25 us cpu)
+pid 30150 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 30591 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (26 us cpu)
+pid 30591 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 31006 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (17 us cpu)
+pid 31006 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 31451 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (9 us cpu)
+pid 31451 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 31868 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (23 us cpu)
+pid 31868 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 32296 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (23 us cpu)
+pid 32296 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 32733 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (18 us cpu)
+pid 32733 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 33161 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (19 us cpu)
+pid 33161 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 33630 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (24 us cpu)
+pid 33630 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 34165 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (17 us cpu)
+pid 34165 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 34821 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (29 us cpu)
+pid 34821 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 35474 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (32 us cpu)
+pid 35474 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 35841 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (75 us cpu)
+pid 35841 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 36496 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (26 us cpu)
+pid 36496 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 37165 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (9 us cpu)
+pid 37165 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 37998 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (16 us cpu)
+pid 37998 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 38693 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (16 us cpu)
+pid 38693 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 39367 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (17 us cpu)
+pid 39367 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 39899 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (18 us cpu)
+pid 39899 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 40431 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (27 us cpu)
+pid 40431 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 40793 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (18 us cpu)
+pid 40793 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 41058 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (18 us cpu)
+pid 41058 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 41167 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (16 us cpu)
+pid 41167 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 41530 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (27 us cpu)
+pid 41530 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 42687 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (23 us cpu)
+pid 42687 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed
+pid 43047 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: MinimumOSVersion 18.6, in the launch window (19 us cpu)
+pid 43047 /private/var/containers/Bundle/Application/F17203C4-50AC-45F4-9D8F-BF3CD6DEB22B/Goodnotes.app/Goodnotes: hooked, __DATA_CONST left writable, resumed

@@ -1,0 +1,91 @@
+# What the newer SDK names differently from this OS where no rename row can say it -- reviewed per
+# SDK, read by mklayer --equivalents. Tab-separated:
+#
+#   type	<the SDK's type, mangled without $s>	<the type this OS has that it is, likewise>
+#
+# A type row makes the first type the second wherever a gap symbol names it: its descriptor is a
+# stand-in whose access function returns the second type's metadata, and a function whose text
+# names it is this OS's function naming the second (mklayer_equiv.c). The two have to be passed the
+# same way, which holds for two resilient structs and for a type a same-type constraint fixes.
+#
+# The second type may be a generic one applied to the first's own parameters (`x`, `q_`, `q0_`...):
+# the first is then that type for each of its instantiations, its initialisers are built as it from
+# the fields it has, and its conformances are filled from its own (mklayer_equiv.c, _construct.c,
+# _conform.c).
+#
+#   member	<the gap symbol>	<the member this OS has for it>
+#
+# A member row would say a symbol is another member of the same type under another name, where
+# the name is all the mangling would show differing. No unit takes one yet, and mklayer passes over
+# such a row (docs/ondevice-records.md says why ForEach.create has none).
+
+# iOS 18 SDK, read against 17.0 (21A329) and 16.5 (20F66): Tab's string-and-image initialisers
+# build a DefaultTabLabel, whose body is the Label<Text, Image> 17.0's same initialisers build
+# directly; DefaultTabLabel's own initialisers are not public, so nothing but Tab ever makes one.
+type	7SwiftUI15DefaultTabLabelV	7SwiftUI5LabelVyAA4TextVAA5ImageVG
+
+# The sidebar-adaptable style is the tab bar where there is no room for a sidebar, which on an
+# iPhone is always, and the tab bar is 17.0's DefaultTabViewStyle; both are empty structs (17.0's
+# field descriptor: no fields). Borrowing DefaultTabViewStyle's witness table for a
+# stand-in instead makes AttributeGraph abort on the attributes its _makeView types for the other.
+type	7SwiftUI28SidebarAdaptableTabViewStyleV	7SwiftUI19DefaultTabViewStyleV
+
+# Where there is no sidebar, a section of tabs is its tabs: on iOS a TabSection's tabs appear in the
+# tab bar and its header does not (Apple's "Enhancing your app's content with tab navigation"). 17.0's
+# Group conforms to SelectableTabs with its content's tabs as its own, so TabSection<Header, Content,
+# Footer, Value> is Group<Content>, and a title or header the initialisers take is dropped. Ice Cubes
+# signed out puts every tab in one section, which the layer answered with nothing before this row.
+type	7SwiftUI10TabSectionV	7SwiftUI5GroupVyq_G
+
+# iOS 27 SDK: CGFloat is declared in CoreFoundation where every older OS has it in CoreGraphics, so
+# an older API taking or returning one is spelled anew, and an app built with this SDK imports that
+# spelling. It is the same frozen struct of one Double, passed and returned in a floating-point
+# register either way. Of the 274 symbols the 27.0 SDK exports and 17.0 lacks that spell it so
+# (SwiftUI 74, Charts 49, PaperKit 32, UIKit 25, ...), 28 are this OS's own function by this row
+# alone, read on 17.0 (21A329) with ChatGPT's libraries: Charts' selection and annotation members,
+# DragGesture.init, VisualEffect's scale and rotation, PreviewTrait.fixedLayout. The rest are APIs
+# that are new in their own right.
+type	14CoreFoundation7CGFloatV	12CoreGraphics7CGFloatV
+
+#   parameter	<member name prefix>	<label>	<type, as the demangler prints it>
+#
+# A parameter the newer SDK added to a member this OS has, where one value of it is what this OS's
+# member does: a call is forwarded to this OS's member without it (mklayer_drop.c). The other
+# values are lost, so a row says why that is acceptable.
+#
+# iOS 18 gave the accessibility modifiers an `isEnabled:` flag; enabled, each is 17.0's modifier
+# without it. Disabled, the label or value is applied anyway, which only VoiceOver sees. Left a stub,
+# the modifier's result was never written, and ChatGPT copied garbage out of it.
+parameter	accessibility	isEnabled	Swift.Bool
+
+# iOS 18 lets an app entity's property name the Spotlight attribute it fills -- a key path into
+# CSSearchableItemAttributeSet, or a custom attribute key -- which Spotlight reads when it indexes
+# the entity as an IndexedEntity, a protocol iOS 18 added. 17.0 indexes no entity, so the key has
+# nothing to fill, and the property is 17.0's own EntityProperty(title:): the same title and value,
+# shown the same. Left a stub, the initialiser handed the entity a null property (74 overloads
+# reached by an app with an 18.6 floor, one for each kind of value). The key is a reference the
+# initialiser owns, which the forwarder releases.
+parameter	init	indexingKey	Swift.PartialKeyPath<__C.CSSearchableItemAttributeSet>
+parameter	init	customIndexingKey	__C.CSCustomAttributeKey
+
+#   insert	<member path>	<label>	<type>	<the type's metadata accessor>	<its init(stringLiteral:)>
+#
+# A parameter this OS's member requires first that the newer SDK lets an app leave out, where what
+# the newer member does without it is what it does with the type's empty string literal: a call is
+# forwarded to this OS's member with that value put first (mklayer_drop.c), built by the row's
+# literal into a frame its accessor sizes. The member path is the context and name without the
+# extension's module, generic arguments and where clauses. mklayer holds the two symbols to the type
+# by this OS's demangler before it uses a row.
+#
+# iOS 18 made `title:` optional in IntentParameter's and EntityProperty's initialisers; 17.0's
+# require one. iOS 18's own title-less initialisers build LocalizedStringResource(stringLiteral: "")
+# -- x0 = 0, x1 = 0xe000000000000000 into a frame sized from the type's metadata, then on as with a
+# title (disassembled in macOS 27's AppIntents, the 27.0 SDK's release, as no iOS 18 or later
+# cache is here: EntityProperty<AppEnum>.init() and IntentParameter<String>.init(description:
+# default:inputOptions:requestValueDialog:inputConnectionBehavior:) both reach the same outlined
+# call). So the title 17.0's initialiser stores is the one the newer OS stores: "". What the system
+# shows of a parameter from the app's own metadata (Metadata.appintents) is not checked here.
+# Left a stub, each initialiser handed the intent or entity a null parameter (196 reached by an app
+# with an 18.6 floor, and with the indexing keys' rows above 74 more that leave out a key too).
+insert	AppIntents.IntentParameter.init	title	Foundation.LocalizedStringResource	$s10Foundation23LocalizedStringResourceVMa	$s10Foundation23LocalizedStringResourceV13stringLiteralACSS_tcfC
+insert	AppIntents.EntityProperty.init	title	Foundation.LocalizedStringResource	$s10Foundation23LocalizedStringResourceVMa	$s10Foundation23LocalizedStringResourceV13stringLiteralACSS_tcfC

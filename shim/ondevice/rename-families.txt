@@ -1,0 +1,56 @@
+# Reviewed for iphoneos27.2 (24B8118): identifier renames this SDK made over an older OS that
+# carried the API privately, one family to a run of rows, a blank line between families.
+#
+#   <newer identifier>	<older identifier>
+#
+# tools/renamefamilies.py proposes families; a row is here only once someone has read its evidence,
+# because a wrong one aliases an app's import to unrelated private code and nothing says so. The
+# phone (shim/ondevice/osliftfamily.c) applies every row to each app's gap against its own exports:
+# a gap symbol becomes an alias only where its demangled text, renamed, is exactly one export of
+# this OS that dlsym resolves. So a row costs nothing on an OS that lacks the older names. mklayer
+# reads the rows too (--families), to read a gap symbol's text in this OS's names where the answer
+# is not an alias of the same text (shim/ondevice/mklayer_match.c).
+#
+# tools/mkshim.py ships this file beside the pack only when the first line names the SDK the pack
+# is planned from. For a new SDK, run tools/renamefamilies.py -- its report checks these rows
+# against the new SDK first -- and move the line only once they have been read again.
+
+# SwiftUI's Tab API (iOS 18), which 16.5 and 17.0 carry as SelectableTabs. Checked against the
+# baselines by renaming each 27.0 symbol absent from them that names one of these identifiers and
+# looking its demangled text up exactly: of the 215 that do, the same 60 match on 17.0 (21A329)
+# and on 16.5 (20F66), every one in SwiftUI; none match on 15.0 (19A346), which has no
+# SelectableTabs and no SwiftUI TabIdentifier at all. What each row is needed for, on both:
+#   TabContent              42  the protocol and requirements base descriptors; the body and
+#                               _identifiedView requirements' method descriptors and dispatch
+#                               thunks; the Body, TabValue and _IdentifiedView associated type and
+#                               conformance descriptors; the conformances of ForEach, Group,
+#                               Optional, _ConditionalContent, Tab and _TupleTabContent;
+#                               TabView.init(selection:content:)
+#   TabContentBuilder        9  the builder and its Content: descriptors, accessors, Content.body,
+#                               Content's conformance to View
+#   TabValue                12  the associated type; ForEach's three and Group's init(content:);
+#                               _ConditionalContent's init(storage:), body and _identifiedView
+#   _TupleTabContent         6  descriptor, accessor, init, _identifiedView, conformance
+#   _TabContentBodyAdaptor   7  descriptor, accessor, body, conformance to View, and the protocol
+#                               extension's _identifiedView that returns it
+# The protocol's shape agrees on both sides: two requirements (body, _identifiedView), three
+# associated types (Body, TabValue, _IdentifiedView) with three associated conformances. Not renames
+# and not matched, so left to the layer: Tab's initialisers, TabSection, TabRole, DefaultTabLabel
+# and TabContent's modifiers -- 17.0 spells Tab with ImplicitTabIdentifier and Label<Text, Image>
+# where the SDK has Never and DefaultTabLabel, and its badge returns _BadgedTabs rather than `some`.
+TabContent	SelectableTabs
+TabContentBuilder	SelectableTabsBuilder
+TabValue	TabIdentifier
+_TupleTabContent	_TupleSelectableTabs
+_TabContentBodyAdaptor	_SelectableTabsBodyAdaptor
+
+# safeAreaBar (iOS 26) is safeAreaInset (iOS 15) with one thing more: Apple's documentation says it
+# is "similar to" safeAreaInset -- the content anchored to the edge, its size insetting the safe
+# area -- and that it "additionally" extends the edge effect of the scroll views it insets, which is
+# iOS 26's look and no older OS has. Not a rename Apple made, and both are public; the row says the
+# older one does the job on an older OS. The two overloads (a vertical and a horizontal edge) and
+# their opaque result descriptors match exactly by text on 17.0 (21A329), 16.5 (20F66) and 15.0
+# (19A346): 4 of the SDK's 6; the other 2 spell CGFloat in CoreFoundation, which equivalents.txt
+# answers. ChatGPT, Ice Cubes and Google Sheets import it; answered as `self`, their bars never
+# showed.
+safeAreaBar	safeAreaInset

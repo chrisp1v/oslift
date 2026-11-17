@@ -1,0 +1,11 @@
+Package: com.oslift.oslift
+Name: OSLift
+Version: 0.3.0
+Architecture: iphoneos-arm64
+Description: Install and run App Store apps built for a newer iOS than this device runs. Spoofs the store's version check, bypasses installd's MinimumOSVersion gate, and launches such an app under a patched dyld that binds its newer-OS imports instead of refusing to start it.
+Maintainer: oslift
+Author: oslift
+Section: Tweaks
+Depends: firmware (>= 15.0), mobilesubstrate (>= 0.9.5000), preferenceloader
+Conflicts: com.oslift.forceinstall
+Replaces: com.oslift.forceinstall

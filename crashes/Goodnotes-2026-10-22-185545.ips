@@ -1,0 +1,355 @@
+{"app_name":"Goodnotes","timestamp":"2026-10-22 18:55:45.00 +0200","app_version":"7.1.30","slice_uuid":"908d932a-2649-3cf4-ae8d-1b04817d84b3","adam_id":"1444383602","build_version":"3962760.264631382","platform":2,"bundleID":"com.goodnotesapp.x","share_with_app_devs":0,"is_first_party":0,"bug_type":"309","os_version":"iPhone OS 16.5 (20F66)","roots_installed":0,"name":"Goodnotes","incident_id":"6EE74679-FCCC-487F-81B0-8C3A4A794C1A"}
+{
+  "uptime" : 93000,
+  "procRole" : "Foreground",
+  "version" : 2,
+  "userID" : 501,
+  "deployVersion" : 210,
+  "modelCode" : "iPad14,3",
+  "coalitionID" : 1733,
+  "osVersion" : {
+    "isEmbedded" : true,
+    "train" : "iPhone OS 16.5",
+    "releaseType" : "User",
+    "build" : "20F66"
+  },
+  "captureTime" : "2026-10-22 18:55:45.4513 +0200",
+  "incident" : "6EE74679-FCCC-487F-81B0-8C3A4A794C1A",
+  "pid" : 21804,
+  "cpuType" : "ARM-64",
+  "roots_installed" : 0,
+  "bug_type" : "309",
+  "procLaunch" : "2026-10-22 18:55:45.3973 +0200",
+  "procStartAbsTime" : 2233063465271,
+  "procExitAbsTime" : 2233064755559,
+  "procName" : "Goodnotes",
+  "procPath" : "\/private\/var\/containers\/Bundle\/Application\/01F33BF3-6CCF-416A-92A0-BB12174C25AA\/Goodnotes.app\/Goodnotes",
+  "bundleInfo" : {"CFBundleShortVersionString":"7.1.30","CFBundleVersion":"3962760.264631382","CFBundleIdentifier":"com.goodnotesapp.x","DTAppStoreToolsBuild":"27A9275"},
+  "storeInfo" : {"storeCohortMetadata":"10|date=1792627200000&app=com.apple.AppStore&pgtp=Software&pgid=1444383602&prpg=Software_1444383602&ctxt=Search&issrch=1","itemID":"1444383602","deviceIdentifierForVendor":"D13E0961-55AB-45BB-8ED8-E7F60BF3631F","softwareVersionExternalIdentifier":"893060956","thirdParty":true,"applicationVariant":"1:iPad14,3-A:26"},
+  "parentProc" : "launchd",
+  "parentPid" : 1,
+  "coalitionName" : "com.goodnotesapp.x",
+  "crashReporterKey" : "beb91d46f798d7a260daf499c5ae9282fdba7fe0",
+  "wasUnlockedSinceBoot" : 1,
+  "isLocked" : 0,
+  "systemID" : "00008112-0006608911DBC01E",
+  "codeName" : "J617AP",
+  "codeSigningID" : "com.goodnotesapp.x",
+  "codeSigningTeamID" : "C88F57F4TJ",
+  "codeSigningFlags" : 838885377,
+  "codeSigningValidationCategory" : 4,
+  "codeSigningTrustLevel" : 0,
+  "exception" : {"codes":"0x0000000000000000, 0x0000000000000000","rawCodes":[0,0],"type":"EXC_CRASH","signal":"SIGABRT"},
+  "termination" : {"indicator":"Library missing","details":["(terminated at launch; ignore backtrace)"],"reasons":["Library not loaded: \/System\/Library\/Frameworks\/ImagePlayground.framework\/ImagePlayground","Referenced from: <908D932A-2649-3CF4-AE8D-1B04817D84B3> \/private\/var\/containers\/Bundle\/Application\/01F33BF3-6CCF-416A-92A0-BB12174C25AA\/Goodnotes.app\/Goodnotes (built for iOS 18.6 which is newer than running OS)","Reason: tried: '\/System\/Library\/Frameworks\/ImagePlayground.framework\/ImagePlayground' (no such file), '\/private\/preboot\/Cryptexes\/OS\/System\/Library\/Frameworks\/ImagePlayground.framework\/ImagePlayground' (no such file), '\/System\/Library\/Frameworks\/ImagePlayground.framework\/ImagePlayground' (no such file, not in dyld cache)"],"code":1,"namespace":"DYLD","signatureReasons":["Library not loaded: \/System\/Library\/Frameworks\/ImagePlayground.framework\/ImagePlayground","Referenced from: <908D932A-2649-3CF4-AE8D-1B04817D84B3> \/Volumes\/VOLUME\/*\/Goodnotes.app\/Goodnotes (built for iOS 18.6 which is newer than running OS)","Reason: tried: '\/System\/Library\/Frameworks\/ImagePlayground.framework\/ImagePlayground' (no such file), '\/private\/preboot\/Cryptexes\/OS\/System\/Library\/Frameworks\/ImagePlayground.framework\/ImagePlayground' (no such file), '\/System\/Library\/Frameworks\/ImagePlayground.framework\/ImagePlayground' (no such file, not in dyld cache)"],"flags":518},
+  "asi" : {"dyld":["Library not loaded: \/System\/Library\/Frameworks\/ImagePlayground.framework\/ImagePlayground","Referenced from: <908D932A-2649-3CF4-AE8D-1B04817D84B3> \/private\/var\/containers\/Bundle\/Application\/01F33BF3-6CCF-416A-92A0-BB12174C25AA\/Goodnotes.app\/Goodnotes (built for iOS 18.6 which is newer than running OS)","Reason: tried: '\/System\/Library\/Frameworks\/ImagePlayground.framework\/ImagePlayground' (no such file), '\/private\/preboot\/Cryptexes\/OS\/System\/Library\/Frameworks\/ImagePlayground.framework\/ImagePlayground' (no such file), '\/System\/Library\/Frameworks\/ImagePlayground.framework\/ImagePlayground' (no such file, not in dyld cache)","dyld config: DYLD_INSERT_LIBRARIES=\/usr\/lib\/systemhook.dylib"]},
+  "faultingThread" : 0,
+  "threads" : [{"triggered":true,"id":761895,"threadState":{"x":[{"value":6},{"value":1},{"value":6171323072},{"value":193},{"value":6171322048},{"value":0},{"value":0},{"value":0},{"value":32},{"value":9},{"value":1},{"value":10},{"value":0},{"value":50},{"value":0},{"value":0},{"value":521},{"value":4570932408,"symbolLocation":416,"symbol":"__simple_bprintf"},{"value":0},{"value":0},{"value":6171322048},{"value":193},{"value":6171323072},{"value":1},{"value":6},{"value":0},{"value":0},{"value":6171325776},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":4570987288},"cpsr":{"value":4096},"fp":{"value":6171322000},"sp":{"value":6171321936},"esr":{"value":1442840704,"description":" Address size fault"},"pc":{"value":4570943436,"matchesCrashFrame":1},"far":{"value":4630200320}},"frames":[{"imageOffset":462796,"symbol":"__abort_with_payload","symbolLocation":8,"imageIndex":0},{"imageOffset":506648,"symbol":"abort_with_payload_wrapper_internal","symbolLocation":104,"imageIndex":0},{"imageOffset":506700,"symbol":"abort_with_payload","symbolLocation":16,"imageIndex":0},{"imageOffset":122884,"symbol":"dyld4::halt(char const*)","symbolLocation":328,"imageIndex":0},{"imageOffset":115468,"symbol":"dyld4::prepare(dyld4::APIs&, dyld3::MachOAnalyzer const*)","symbolLocation":4124,"imageIndex":0},{"imageOffset":105692,"symbol":"start","symbolLocation":1948,"imageIndex":0}]}],
+  "usedImages" : [
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4570480640,
+    "size" : 606208,
+    "uuid" : "444f5041-322e-342e-3900-05ee532e9c0d",
+    "path" : "\/private\/preboot\/B5A9353985FF8B9E5E8440FFCEB59E4AA35650260269BD46084FEECC5EA10BF419F9068EBDC72CC4D2AE74E91720FA5B\/dopamine-AEcH2n\/procursus\/basebin\/gen\/dyld",
+    "name" : "dyld"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4295557120,
+    "size" : 216563712,
+    "uuid" : "908d932a-2649-3cf4-ae8d-1b04817d84b3",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/01F33BF3-6CCF-416A-92A0-BB12174C25AA\/Goodnotes.app\/Goodnotes",
+    "name" : "Goodnotes"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4568711168,
+    "size" : 49152,
+    "uuid" : "4c3788fb-10c6-355f-8c21-ab8fd3d694f4",
+    "path" : "\/private\/preboot\/B5A9353985FF8B9E5E8440FFCEB59E4AA35650260269BD46084FEECC5EA10BF419F9068EBDC72CC4D2AE74E91720FA5B\/dopamine-AEcH2n\/procursus\/basebin\/systemhook.dylib",
+    "name" : "systemhook.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4568809472,
+    "size" : 81920,
+    "uuid" : "48b255b3-c3fb-3fc5-9247-e7e4220c0fa4",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/01F33BF3-6CCF-416A-92A0-BB12174C25AA\/Goodnotes.app\/Frameworks\/GN6DesignSystemFont.framework\/GN6DesignSystemFont",
+    "name" : "GN6DesignSystemFont"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4569300992,
+    "size" : 163840,
+    "uuid" : "efb87efa-c858-3491-bb56-8af0ffec1228",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/01F33BF3-6CCF-416A-92A0-BB12174C25AA\/Goodnotes.app\/Frameworks\/GN6DesignSystemColorTokens.framework\/GN6DesignSystemColorTokens",
+    "name" : "GN6DesignSystemColorTokens"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4569612288,
+    "size" : 114688,
+    "uuid" : "3ae280a9-3bd8-31bd-91f0-c96e4801539e",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/01F33BF3-6CCF-416A-92A0-BB12174C25AA\/Goodnotes.app\/Frameworks\/GN6DesignSystemColor.framework\/GN6DesignSystemColor",
+    "name" : "GN6DesignSystemColor"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4568989696,
+    "size" : 49152,
+    "uuid" : "6ea09912-2180-35da-8820-73c7843f05c1",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/01F33BF3-6CCF-416A-92A0-BB12174C25AA\/Goodnotes.app\/Frameworks\/FoundationEssentialsExtras_-4D1E6F013284B43D_PackageProduct.framework\/FoundationEssentialsExtras_-4D1E6F013284B43D_PackageProduct",
+    "name" : "FoundationEssentialsExtras_-4D1E6F013284B43D_PackageProduct"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4571496448,
+    "size" : 393216,
+    "uuid" : "f525ef5a-864e-3d0b-b18a-b35139ca1ad9",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/01F33BF3-6CCF-416A-92A0-BB12174C25AA\/Goodnotes.app\/Frameworks\/Geometry_-5A36F138F2D5B1AC_PackageProduct.framework\/Geometry_-5A36F138F2D5B1AC_PackageProduct",
+    "name" : "Geometry_-5A36F138F2D5B1AC_PackageProduct"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4572889088,
+    "size" : 491520,
+    "uuid" : "21d21a09-3953-33e3-a9af-a1fe2d6b109e",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/01F33BF3-6CCF-416A-92A0-BB12174C25AA\/Goodnotes.app\/Frameworks\/CryptoSwift_-360922625E627667_PackageProduct.framework\/CryptoSwift_-360922625E627667_PackageProduct",
+    "name" : "CryptoSwift_-360922625E627667_PackageProduct"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4575985664,
+    "size" : 1720320,
+    "uuid" : "98ca029a-2f46-31ec-91a9-39073701c19c",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/01F33BF3-6CCF-416A-92A0-BB12174C25AA\/Goodnotes.app\/Frameworks\/Lottie.framework\/Lottie",
+    "name" : "Lottie"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4578394112,
+    "size" : 1245184,
+    "uuid" : "9f72940b-4b09-35ab-8fc5-c6584d071b23",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/01F33BF3-6CCF-416A-92A0-BB12174C25AA\/Goodnotes.app\/Frameworks\/Collections_47BB0D94F2814A8A_PackageProduct.framework\/Collections_47BB0D94F2814A8A_PackageProduct",
+    "name" : "Collections_47BB0D94F2814A8A_PackageProduct"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4569120768,
+    "size" : 49152,
+    "uuid" : "49bbd74d-563b-30d4-a729-358dab1f3e9f",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/01F33BF3-6CCF-416A-92A0-BB12174C25AA\/Goodnotes.app\/Frameworks\/GNDRM_BF080AC4A1D_PackageProduct.framework\/GNDRM_BF080AC4A1D_PackageProduct",
+    "name" : "GNDRM_BF080AC4A1D_PackageProduct"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4588355584,
+    "size" : 7569408,
+    "uuid" : "4c4c4458-5555-3144-a109-d066b7d09746",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/01F33BF3-6CCF-416A-92A0-BB12174C25AA\/Goodnotes.app\/Frameworks\/WebRTC.framework\/WebRTC",
+    "name" : "WebRTC"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4608999424,
+    "size" : 6946816,
+    "uuid" : "f207684b-1215-3588-bccf-15e9c7f7e3b2",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/01F33BF3-6CCF-416A-92A0-BB12174C25AA\/Goodnotes.app\/Frameworks\/RocksDB.framework\/RocksDB",
+    "name" : "RocksDB"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4572135424,
+    "size" : 475136,
+    "uuid" : "d6fd60eb-3c9f-32f7-9802-91e068529cb3",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/01F33BF3-6CCF-416A-92A0-BB12174C25AA\/Goodnotes.app\/Frameworks\/gnyjsFFI.framework\/gnyjsFFI",
+    "name" : "gnyjsFFI"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4569825280,
+    "size" : 49152,
+    "uuid" : "5a7cd78f-9b98-3750-8fe7-d9ac8a8db2c5",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/01F33BF3-6CCF-416A-92A0-BB12174C25AA\/Goodnotes.app\/Frameworks\/GNAILanguages_-52E250F1EA51613D_PackageProduct.framework\/GNAILanguages_-52E250F1EA51613D_PackageProduct",
+    "name" : "GNAILanguages_-52E250F1EA51613D_PackageProduct"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4569939968,
+    "size" : 49152,
+    "uuid" : "24d060a5-f508-35df-84fc-29aa7c9ff1ea",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/01F33BF3-6CCF-416A-92A0-BB12174C25AA\/Goodnotes.app\/Frameworks\/HandwritingBeautificationCore_-55E4AC7A797CE034_PackageProduct.framework\/HandwritingBeautificationCore_-55E4AC7A797CE034_PackageProduct",
+    "name" : "HandwritingBeautificationCore_-55E4AC7A797CE034_PackageProduct"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4580065280,
+    "size" : 688128,
+    "uuid" : "bb6984d0-98eb-3711-8a6b-68329889512b",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/01F33BF3-6CCF-416A-92A0-BB12174C25AA\/Goodnotes.app\/Frameworks\/HandwritingSynthesis_1A9B76625A00955D_PackageProduct.framework\/HandwritingSynthesis_1A9B76625A00955D_PackageProduct",
+    "name" : "HandwritingSynthesis_1A9B76625A00955D_PackageProduct"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4597252096,
+    "size" : 2588672,
+    "uuid" : "6fcd0b62-2b45-3785-b15a-d12f563e09cb",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/01F33BF3-6CCF-416A-92A0-BB12174C25AA\/Goodnotes.app\/Frameworks\/MSAL.framework\/MSAL",
+    "name" : "MSAL"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4570054656,
+    "size" : 65536,
+    "uuid" : "9f411cfa-3434-3e2c-8776-f4a179e5789d",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/01F33BF3-6CCF-416A-92A0-BB12174C25AA\/Goodnotes.app\/Frameworks\/HandwritingCommon_-8458826164B9A07_PackageProduct.framework\/HandwritingCommon_-8458826164B9A07_PackageProduct",
+    "name" : "HandwritingCommon_-8458826164B9A07_PackageProduct"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4641800192,
+    "size" : 12664832,
+    "uuid" : "57639327-89be-3d23-a4fa-63d7eedc4206",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/01F33BF3-6CCF-416A-92A0-BB12174C25AA\/Goodnotes.app\/Frameworks\/onnxruntime.framework\/onnxruntime",
+    "name" : "onnxruntime"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4570202112,
+    "size" : 65536,
+    "uuid" : "6741e347-ace2-39b5-81c7-836e64f827e6",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/01F33BF3-6CCF-416A-92A0-BB12174C25AA\/Goodnotes.app\/Frameworks\/OnnxRuntimeBindings.framework\/OnnxRuntimeBindings",
+    "name" : "OnnxRuntimeBindings"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4574330880,
+    "size" : 524288,
+    "uuid" : "11ae9549-76d5-33c7-8891-5306bf0c96aa",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/01F33BF3-6CCF-416A-92A0-BB12174C25AA\/Goodnotes.app\/Frameworks\/Matft_CBC1DF2C021_PackageProduct.framework\/Matft_CBC1DF2C021_PackageProduct",
+    "name" : "Matft_CBC1DF2C021_PackageProduct"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4601741312,
+    "size" : 2736128,
+    "uuid" : "ce274edf-d474-3aa2-9918-5f3a05811c7b",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/01F33BF3-6CCF-416A-92A0-BB12174C25AA\/Goodnotes.app\/Frameworks\/GNSVG2PDF.framework\/GNSVG2PDF",
+    "name" : "GNSVG2PDF"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4572692480,
+    "size" : 65536,
+    "uuid" : "346c3f07-9911-37a0-8668-09fb5cbb5fad",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/01F33BF3-6CCF-416A-92A0-BB12174C25AA\/Goodnotes.app\/Frameworks\/BaselineEstimation_-F27185EAF8202AE_PackageProduct.framework\/BaselineEstimation_-F27185EAF8202AE_PackageProduct",
+    "name" : "BaselineEstimation_-F27185EAF8202AE_PackageProduct"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4620877824,
+    "size" : 3325952,
+    "uuid" : "38aea5a7-64e1-32b5-a5f0-1f3a937fb72e",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/01F33BF3-6CCF-416A-92A0-BB12174C25AA\/Goodnotes.app\/Frameworks\/GNHandwritingSynthesis.framework\/GNHandwritingSynthesis",
+    "name" : "GNHandwritingSynthesis"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4570365952,
+    "size" : 32768,
+    "uuid" : "d79f3c70-805f-3e95-8211-6831618e8124",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/01F33BF3-6CCF-416A-92A0-BB12174C25AA\/Goodnotes.app\/Frameworks\/OnnxRuntimeShared_-70D4D13E0E89CF11_PackageProduct.framework\/OnnxRuntimeShared_-70D4D13E0E89CF11_PackageProduct",
+    "name" : "OnnxRuntimeShared_-70D4D13E0E89CF11_PackageProduct"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4581425152,
+    "size" : 262144,
+    "uuid" : "d28886bc-06e6-357a-b548-03c94a1c1762",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/01F33BF3-6CCF-416A-92A0-BB12174C25AA\/Goodnotes.app\/Frameworks\/AmplitudeCore.framework\/AmplitudeCore",
+    "name" : "AmplitudeCore"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4625743872,
+    "size" : 3031040,
+    "uuid" : "80104220-0b32-3dd4-9746-c4b1a1b555f3",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/01F33BF3-6CCF-416A-92A0-BB12174C25AA\/Goodnotes.app\/Frameworks\/OpenSSL.framework\/OpenSSL",
+    "name" : "OpenSSL"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4583440384,
+    "size" : 409600,
+    "uuid" : "2de8bcb4-d81c-387c-b0fa-30a832e39c56",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/01F33BF3-6CCF-416A-92A0-BB12174C25AA\/Goodnotes.app\/Frameworks\/UserLeapKit.framework\/UserLeapKit",
+    "name" : "UserLeapKit"
+  }
+],
+  "sharedCache" : {
+  "base" : 6455885824,
+  "size" : 2969681920,
+  "uuid" : "44759a49-d631-3921-8adb-d17f0dd64b34"
+},
+  "vmSummary" : "ReadOnly portion of Libraries: Total=295.5M resident=0K(0%) swapped_out_or_unallocated=295.5M(100%)\nWritable regions: Total=14.3M written=0K(0%) resident=0K(0%) swapped_out=0K(0%) unallocated=14.3M(100%)\n\n                                VIRTUAL   REGION \nREGION TYPE                        SIZE    COUNT (non-coalesced) \n===========                     =======  ======= \nSTACK GUARD                         16K        1 \nStack                             1008K        1 \nVM_ALLOCATE                         16K        1 \n__DATA                            22.4M       43 \n__DATA_CONST                      10.8M       27 \n__DATA_DIRTY                        16K        1 \n__LINKEDIT                        44.6M       30 \n__TEXT                           250.9M       32 \ndyld private memory                272K        1 \n===========                     =======  ======= \nTOTAL                            330.0M      137 \n",
+  "legacyInfo" : {
+  "threadTriggered" : {
+
+  }
+},
+  "logWritingSignature" : "57576843e8931d4de8c8419f7a2c0dacd140aa63",
+  "trialInfo" : {
+  "rollouts" : [
+    {
+      "rolloutId" : "60186475825c62000ccf5450",
+      "factorPackIds" : {
+        "SIRI_VALUE_INFERENCE_CONTACT_RESOLUTION" : "66b396fbbe27b2208fd291e1"
+      },
+      "deploymentId" : 240000083
+    },
+    {
+      "rolloutId" : "5ffde50ce2aacd000d47a95f",
+      "factorPackIds" : {
+
+      },
+      "deploymentId" : 240000560
+    }
+  ],
+  "experiments" : [
+
+  ]
+},
+  "filteredLog" : [
+  "None found"
+]
+}

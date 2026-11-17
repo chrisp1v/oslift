@@ -1,0 +1,26 @@
+# extracted firmware / caches / app payloads — huge and re-derivable
+work/
+ipas/
+baseline/*.json.gz
+re/installd
+
+# theos build output
+.theos/
+packages/
+obj/
+_/
+
+__pycache__/
+*.pyc
+.DS_Store
+build/
+
+# theos mirrors the relative path of a source outside the project directory and leaves its
+# stamps there, so compiling ../../dyldhook/* makes these, and the Settings pane's
+# ../../../dyldhook/* the last.
+tweaks/OSLift/dyldhook/
+tweaks/OSLift/shim/
+tweaks/dyldhook/
+
+# Claude Code's local settings and the git worktrees its agents work in.
+.claude/
