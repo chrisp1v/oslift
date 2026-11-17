@@ -5591,3 +5591,41 @@ and `GeometryProxy.frame(in:)`, `Transition`/`AnyTransition(_:)`, `Text.foregrou
 async `prediction(from:options:)`, and `GlobalActor.assertIsolated` (harmless as a stub). Some nib
 images fail to load from the iOS 26 asset catalog. This build has not been run on the iPhone (17.0)
 yet. The planner change and the new forwards are exactly the kind of thing to recheck there first.
+
+## iOS 16.5: new notebooks and added pages in Goodnotes 7.1.36 (2026-11-17)
+
+Both crashed; both now work on the iPad (verified through ios-mcp: the "Neues Notizbuch" sheet
+creates and opens a notebook; "Seite hinzufügen" renders and adds a blank page).
+
+- *New notebook: shape views with no layout.* `FillShapeView`, `StrokeShapeView` and
+  `StrokeBorderShapeView` (iOS 17) were size-0 stand-ins. `frozenlayout.py` left them out because
+  their interface spells field types through the struct's own typealiases and generic parameters
+  the risky-name check could not match. It now expands a struct's own typealiases and compares by
+  demangled text (`demangles_as`), so these are described: 152 types described, 21 left out.
+  `AnyTransition(_:)` over the iOS 17 `Transition` structs and `Text.foregroundStyle` are now
+  forwards (`transitions.{S,swift}`, `text_style.swift`) instead of stubs.
+- *Added page: SwiftUI.Section's iOS 17 layout.* The SDK's `Section` initialisers are inlined
+  into the app. With `#available(iOS 17)` folded to true they build
+  `(header, content, footer, Binding<Bool>?)` (`isExpanded`, added in 17) and `unsafeBitCast` it
+  to `Section`. 16.5's Section has three fields: 1016 bytes against 1033, and the cast's size
+  check is a `brk #1`. Patching the instantiation's value witness size when the app looked the
+  type up got past the cast. But types already laid out around the old size (a tuple of two
+  Sections, 2032 bytes) then tripped AttributeGraph: "invalid size for indirect attribute: 1033
+  vs 2032". So the size must be right when the metadata is laid out. `shim/layout_fixups.c`
+  hooks `swift_initStructMetadata` and appends a table row's added fields to each instantiation
+  of the row's type that has the older field count. The fields the OS reads keep their offsets;
+  the trailing room is never read, nor copied or destroyed by the OS's witnesses. The hook goes
+  through ellekit's `MSHookFunction`: SwiftUI's call is bound directly inside the shared cache,
+  so an `__interpose` entry never saw it. It is installed only below a row's `added_in` major
+  version, so it is a no-op on 17+. A new row is one line: the library, the descriptor, the
+  version, the old field count, and the added fields' mangled types.
+- Diagnostics added along the way: `OSLIFT_FAULT_CODE_WORDS` (the fault report's code window;
+  it ends at pc+4), `OSLIFT_FAULT_TYPENAMES`, `OSLIFT_TRACE_LAYOUT`, and `OSLIFT_DUMP_CODE`
+  (`shim/code_dump.c`: instruction words of an image at a header offset, for a helper outside the
+  fault window).
+
+**Left.** `traitOverrides` (get/set) and `UIMutableTraits.horizontalSizeClass` are still stubs,
+and the `UIMutableTraits` Swift forward probably takes the existential with the wrong ABI (a
+Swift protocol's existential is 40 bytes, not one word). Also still stubs:
+`ContentMarginPlacement.automatic`, `CoordinateSpaceProtocol.named`/`GeometryProxy.frame(in:)`,
+and `assertIsolated`. The iPhone (17.0) regression run is still to do.

@@ -15,7 +15,10 @@
 // It has to be done as the metadata is laid out -- in swift_initStructMetadata, which the type's
 // own library calls to complete each generic instantiation -- and not later: a tuple or enclosing
 // struct laid out from the old size would hold the value in a slot too small for it (SwiftUI's
-// AttributeGraph stops on that: "invalid size for indirect attribute: 1033 vs 2032").
+// AttributeGraph stops on that: "invalid size for indirect attribute: 1033 vs 2032"). The caller
+// is in the shared cache, whose calls into libswiftCore are bound directly, so an __interpose
+// entry never sees them: the function itself is hooked, with the MSHookFunction the jailbreak's
+// tweak loader provides (ellekit), and only on an OS older than every row's fix.
 //
 // The rows:
 //   SwiftUI.Section (Goodnotes 7.1.36's add-page panel): iOS 17 added isExpanded, a
@@ -25,6 +28,7 @@
 // newer properties lays the type out itself.
 #include <dlfcn.h>
 #include <stdint.h>
+#include <sys/sysctl.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -43,7 +47,9 @@
 #define MAX_TRAILING 2
 
 struct trailing_fields {
+	const char *image;                    // the library defining the type
 	const char *descriptor;               // the struct's nominal type descriptor, as dlsym names it
+	int added_in;                         // the iOS major version whose type has the fields
 	size_t old_fields;                    // its stored property count on the older OSes
 	const char *added[MAX_TRAILING + 1];  // the added properties' mangled types, in order
 	const char *why;
@@ -53,7 +59,8 @@ struct trailing_fields {
 };
 
 static struct trailing_fields rows[] = {
-    {"$s7SwiftUI7SectionVMn", 3, {"7SwiftUI7BindingVySbGSg"}, "isExpanded (iOS 17)", NULL, 0},
+    {"/System/Library/Frameworks/SwiftUI.framework/SwiftUI", "$s7SwiftUI7SectionVMn", 17, 3,
+     {"7SwiftUI7BindingVySbGSg"}, "isExpanded (iOS 17)", NULL, 0},
 };
 
 // OSLIFT_TRACE_LAYOUT=1 says what each row decided.
@@ -75,9 +82,13 @@ static struct trailing_fields *row_for(const void *metadata) {
 	for (size_t i = 0; i < sizeof(rows) / sizeof(rows[0]); i++) {
 		struct trailing_fields *r = &rows[i];
 		if (!r->resolved && !r->unavailable) {
-			// The OS's own export; this OS has the type, so no other image defines the name.
-			r->resolved = dlsym(RTLD_DEFAULT, r->descriptor);
-			r->unavailable = !r->resolved;
+			// The pack starts before dyld lists the app's libraries, so a library not loaded yet
+			// is asked again later; one loaded without the type never has it.
+			void *image = dlopen(r->image, RTLD_NOLOAD | RTLD_LAZY);
+			if (image) {
+				r->resolved = dlsym(image, r->descriptor);
+				r->unavailable = !r->resolved;
+			}
 		}
 		if (r->resolved && ((uintptr_t)r->resolved & ADDRESS_MASK) == descriptor) {
 			return r;
@@ -136,9 +147,12 @@ static void extend(const void *metadata, struct trailing_fields *r) {
 void swift_initStructMetadata(void *self, size_t layout_flags, size_t fields,
                               const void *const *field_types, uint32_t *field_offsets);
 
+typedef void (*init_struct_fn)(void *, size_t, size_t, const void *const *, uint32_t *);
+static init_struct_fn original_init_struct;
+
 static void oslift_initStructMetadata(void *self, size_t layout_flags, size_t fields,
                                       const void *const *field_types, uint32_t *field_offsets) {
-	swift_initStructMetadata(self, layout_flags, fields, field_types, field_offsets);
+	original_init_struct(self, layout_flags, fields, field_types, field_offsets);
 	struct trailing_fields *r = row_for(self);
 	if (!r) {
 		return;
@@ -153,6 +167,41 @@ static void oslift_initStructMetadata(void *self, size_t layout_flags, size_t fi
 	extend(self, r);
 }
 
-__attribute__((used, section("__DATA,__interpose"))) static const void *const
-    oslift_interpose_init_struct[2] = {(const void *)&oslift_initStructMetadata,
-                                       (const void *)&swift_initStructMetadata};
+static int os_major(void) {
+	char version[32] = {0};
+	size_t length = sizeof(version) - 1;
+	if (sysctlbyname("kern.osproductversion", version, &length, NULL, 0) != 0) {
+		return 0;
+	}
+	return atoi(version);
+}
+
+typedef void (*hook_fn)(void *symbol, void *replacement, void **original);
+
+__attribute__((constructor)) static void oslift_install_layout_fixups(void) {
+	int major = os_major();
+	int needed = 0;
+	for (size_t i = 0; i < sizeof(rows) / sizeof(rows[0]); i++) {
+		needed |= major && major < rows[i].added_in;
+	}
+	if (!needed) {
+		return;
+	}
+	hook_fn hook = (hook_fn)dlsym(RTLD_DEFAULT, "MSHookFunction");
+	if (!hook) {
+		void *ellekit = dlopen("/var/jb/usr/lib/libellekit.dylib", RTLD_LAZY);
+		hook = ellekit ? (hook_fn)dlsym(ellekit, "MSHookFunction") : NULL;
+	}
+	if (!hook) {
+		fprintf(stderr, "[oslift] layout: no MSHookFunction in this process; a newer SDK's "
+		                "inlined code that bit-casts onto %s will trap\n", rows[0].descriptor);
+		return;
+	}
+	hook((void *)&swift_initStructMetadata, (void *)&oslift_initStructMetadata,
+	     (void **)&original_init_struct);
+	if (!original_init_struct) {
+		fprintf(stderr, "[oslift] layout: swift_initStructMetadata could not be hooked\n");
+	} else if (tracing()) {
+		fprintf(stderr, "[oslift] layout: swift_initStructMetadata hooked (iOS %d)\n", major);
+	}
+}
