@@ -203,8 +203,16 @@ static void oslift_probe_menus(id view) {
 			id path = ((id (*)(id, SEL, NSInteger, NSInteger))objc_msgSend)(
 			    NSClassFromString(@"NSIndexPath"), sel_registerName("indexPathForItem:inSection:"), 0,
 			    section);
+			// The item's centre, where a long-press on it lands.
+			id attributes = ((id (*)(id, SEL, id))objc_msgSend)(
+			    view, sel_registerName("layoutAttributesForItemAtIndexPath:"), path);
+			CGPoint centre = attributes ? ((CGPoint (*)(id, SEL))objc_msgSend)(
+			                                  attributes, sel_registerName("center"))
+			                            : CGPointMake(10, 10);
+			fprintf(stderr, "[oslift] menu probe: item %ld/0 at (%.0f, %.0f)\n", (long)section,
+			        centre.x, centre.y);
 			id config = ((id (*)(id, SEL, id, id, CGPoint))objc_msgSend)(delegate, single, view, path,
-			                                                           CGPointMake(10, 10));
+			                                                           centre);
 			fprintf(stderr, "[oslift] menu probe: %s -> %s\n",
 			        NSStringFromClass([delegate class]).UTF8String,
 			        config ? [[config description] UTF8String] : "nil");

@@ -5629,3 +5629,40 @@ and the `UIMutableTraits` Swift forward probably takes the existential with the 
 Swift protocol's existential is 40 bytes, not one word). Also still stubs:
 `ContentMarginPlacement.automatic`, `CoordinateSpaceProtocol.named`/`GeometryProxy.frame(in:)`,
 and `assertIsolated`. The iPhone (17.0) regression run is still to do.
+
+## iOS 16.5: Goodnotes 7.1.36 library menus, text documents, Home (2026-11-17, later)
+
+- *Document options (the chevron beside a name) crashed.* The options form uses `.listSectionSpacing`,
+  which is @inlinable and spells `_TraitWritingModifier<ListSectionSpacingTraitKey>` into the app.
+  The key is a `@usableFromInline internal` struct, outside the public interface, so the layer's
+  record for it was 12 zero words (context kind 0) and no type over it could be formed. Goodnotes
+  instantiates `_TraitWritingModifier`'s own `ViewModifier` conformance, so an `EmptyModifier` swap
+  would hand that conformance the wrong metadata. Instead `shim/forwards/section_spacing.swift`
+  makes the key a real `_ViewTraitKey`, published under SwiftUI's names (Value = Optional of an
+  empty struct = the empty `ListSectionSpacing` stand-in's 1-byte Optional). `section_spacing.S`
+  answers the environment value (nil) and `.custom`. **General lesson:** any `@usableFromInline`
+  internal SDK type an inlined modifier names gets a zero record; the fix shape is a pack type
+  aliased onto its descriptor.
+- *Text documents crashed* on `-[WKWebViewConfiguration setWritingToolsBehavior:]`. tools/selgap.py
+  walked `System/Library/Frameworks` without following symlinks. From the iOS 26 SDKs on, WebKit,
+  JavaScriptCore, SafariServices, AuthenticationServices and BrowserKit are symlinks into
+  `System/Cryptexes`, so the method stand-in table had **no** WebKit rows. With `followlinks=True`
+  it adds 52 methods; the editor opens and typing works.
+- *The "freeze" after Home* was a crash turned into a hang. A fault on the main thread entered
+  fault_report.c, which (with `OSLIFT_FAULT_TYPENAMES=1`) called swift_getTypeName and deadlocked
+  on a lock the faulting thread held. The reporter now has a 2 s `alarm` deadline that re-raises the
+  signal. `OSLIFT_HANG_REPORT=<s>` (hang_report.c) logs the main thread's backtrace when it stops
+  answering; it is what showed the deadlock.
+- *Home with an untitled notebook open* shows Goodnotes' own sheet (`action_format_save_as`,
+  `action_combine_to_document`, `action_delete_document`, all from its Localizable.strings). Home
+  from a named document goes straight to the library.
+- *traitOverrides* (trait_overrides.{m,S}): `UITraitOverrides` is resilient, so the getter writes
+  through x8 and the setter takes an address. clang has no `swift_self`: it warns, ignores it, and
+  the parameter lands in x3. `swift_context` is the attribute that lowers to x20. The forwards build
+  now has `-Werror=unknown-attributes`.
+- *Long-press on a document* lifts the cover but shows no menu. Goodnotes' `FoldersCollectionView`
+  implements `collectionView:contextMenuConfigurationForItemAtIndexPath:point:` and answers nil, at
+  the item's centre too, with no stub or zero-answered method reached on the way (probe:
+  `com.oslift.probe-menu`). Whether the native app on iPad shows a menu here is not verified. Statsig
+  is not the cause: its cache holds 327 fetched gates, and the "does not exist" names are absent
+  from the server's set, not lost on lookup.
