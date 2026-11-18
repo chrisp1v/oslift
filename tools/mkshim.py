@@ -102,7 +102,8 @@ SHIM_SOURCES = ("runtime.c", "swift_witness_patch.c", "layer_binds.c", "layer_he
                 "addr_describe.c", "standin_report.c", "decrypted_dump.c",
                 "metal_language.x", "metal_probe.m", "ui_dump.m",
                 "metal_drawable.x", "objc_standins.x", "frozen_witnesses.c",
-                "layout_fixups.c", "code_dump.c", "hang_report.c", "observation_bridge.m")
+                "layout_fixups.c", "code_dump.c", "hang_report.c", "observation_bridge.m",
+                "pack_lookup.c")
 SOURCE_EXTS = (".c", ".m", ".x", ".S", ".swift")
 
 # Requirement descriptors are left undefined so they bind to absolute 0 through the resolveSymbol
@@ -230,10 +231,12 @@ def swift_flags(path):
     {OLDEST_SDK} stands for the oldest SDK the pack builds against (the clang SDK): a forward
     that conforms an older type to a protocol the newer SDK has grown -- SerialExecutor -- compiles
     against the protocol as the oldest OS declares it, so its witness table names no requirement or
-    default that OS does not have (dispatch_serial_queue.swift).
+    default that OS does not have (dispatch_serial_queue.swift). {SHIM} stands for shim/, whose
+    interfaces/ holds stand-in module interfaces a forward can compile against instead
+    (animatable_scalars.swift).
     """
     with open(path) as f:
-        return [flag.replace("{OLDEST_SDK}", SDK) for line in f
+        return [flag.replace("{OLDEST_SDK}", SDK).replace("{SHIM}", SHIM) for line in f
                 for m in [re.search(r"OSLIFT_SWIFTFLAGS:\s*(.*)$", line)] if m
                 for flag in m.group(1).split()]
 

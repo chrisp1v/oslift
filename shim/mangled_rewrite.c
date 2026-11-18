@@ -982,8 +982,78 @@ __attribute__((visibility("hidden"), used)) void oslift_name_for_this_runtime(co
 // arguments and the runtime's implementation after them, and that is the whole contract: x0 the
 // request, x1 and x2 the name, x3 the generic arguments, x4 and x5 the two substitution functions,
 // passed by address, x6 the implementation, and x8 where the answer is built -- on 15.0, 16.5 and
-// 17.0 alike. So this replaces at most the name and tail-calls the implementation with everything
-// else as it came, which C cannot say: the answer is a C++ object returned through x8.
+// 17.0 alike. So this either answers the lookup itself (pack_lookup.c, for a type with parameter
+// packs on a runtime without them) and returns, or replaces at most the name and tail-calls the
+// implementation with everything else as it came, which C cannot say: the answer is a C++ object
+// returned through x8.
+// Looked up rather than linked, as the override itself is (tools/relaxprobe.c builds this file
+// alone); none means no answer.
+typedef int (*pack_answer_fn)(uintptr_t *registers);
+static pack_answer_fn pack_answer;
+static pthread_once_t pack_answer_once = PTHREAD_ONCE_INIT;
+
+static void find_pack_answer(void) {
+	pack_answer = (pack_answer_fn)dlsym(RTLD_SELF, "oslift_pack_answer");
+}
+
+__attribute__((visibility("hidden"), used)) int oslift_lookup_entry(uintptr_t *registers) {
+	pthread_once(&pack_answer_once, find_pack_answer);
+	if (pack_answer && pack_answer(registers)) {
+		return 1;
+	}
+	oslift_name_for_this_runtime((const char **)&registers[1], (size_t *)&registers[2]);
+	return 0;
+}
+
+// A lookup the runtime answered with an error: the name, where it is, and the context's type,
+// for the first names only. The runtime says nothing of a name that fails inside it -- an
+// associated type witness fails with the outer name only, its bytes printed raw.
+#define LOOKUP_FAILURES_SAID 48
+
+// pack_lookup.c's explanation of which part failed, found as the pack answer is.
+static void (*explain_failed)(uintptr_t *registers);
+static int (*explaining)(void);
+
+static void find_explain(void) {
+	explain_failed = (void (*)(uintptr_t *))dlsym(RTLD_SELF, "oslift_explain_failed_lookup");
+	explaining = (int (*)(void))dlsym(RTLD_SELF, "oslift_explaining_lookup");
+}
+
+__attribute__((visibility("hidden"), used)) void oslift_lookup_after(uintptr_t *registers) {
+	const char *answer = (const char *)registers[7];
+	uint16_t tag;
+	memcpy(&tag, answer + 0x18, sizeof(tag));
+	static pthread_once_t once = PTHREAD_ONCE_INIT;
+	pthread_once(&once, find_explain);
+	if (tag != 1 || (explaining && explaining())) {
+		return;
+	}
+	const char *name = (const char *)registers[1];
+	size_t length = (size_t)registers[2];
+	static const char *said[LOOKUP_FAILURES_SAID];
+	static int nsaid;
+	static pthread_mutex_t lock = PTHREAD_MUTEX_INITIALIZER;
+	pthread_mutex_lock(&lock);
+	int fresh = nsaid < LOOKUP_FAILURES_SAID;
+	for (int i = 0; i < nsaid && fresh; i++) {
+		fresh = said[i] != name;
+	}
+	if (fresh) {
+		said[nsaid++] = name;
+	}
+	pthread_mutex_unlock(&lock);
+	if (!fresh) {
+		return;
+	}
+	char text[1024], at[160];
+	oslift_describe_mangled_name(name, length, text, sizeof(text));
+	oslift_describe_address((uint64_t)(uintptr_t)name, at, sizeof(at));
+	fprintf(stderr, "[oslift] lookup failed: %s  [name at %s, %zu bytes]\n", text, at, length);
+	if (explain_failed) {
+		explain_failed(registers);
+	}
+}
+
 __attribute__((naked)) void oslift_type_lookup_override(void) {
 	__asm__ volatile(
 #if __arm64e__
@@ -995,19 +1065,26 @@ __attribute__((naked)) void oslift_type_lookup_override(void) {
 	    "stp x2, x3, [sp, #0x20]\n"
 	    "stp x4, x5, [sp, #0x30]\n"
 	    "stp x6, x8, [sp, #0x40]\n"
-	    "add x0, sp, #0x18\n"
-	    "add x1, sp, #0x20\n"
-	    "bl _oslift_name_for_this_runtime\n"
+	    "add x0, sp, #0x10\n"
+	    "bl _oslift_lookup_entry\n"
+	    "cbnz w0, 1f\n"
 	    "ldp x0, x1, [sp, #0x10]\n"
 	    "ldp x2, x3, [sp, #0x20]\n"
 	    "ldp x4, x5, [sp, #0x30]\n"
 	    "ldp x6, x8, [sp, #0x40]\n"
+#if __arm64e__
+	    "blraaz x6\n"
+#else
+	    "blr x6\n"
+#endif
+	    "add x0, sp, #0x10\n"
+	    "bl _oslift_lookup_after\n"
+	    "1:\n"
 	    "ldp x29, x30, [sp], #0x50\n"
 #if __arm64e__
-	    "autibsp\n"
-	    "braaz x6\n"
+	    "retab\n"
 #else
-	    "br x6\n"
+	    "ret\n"
 #endif
 	);
 }

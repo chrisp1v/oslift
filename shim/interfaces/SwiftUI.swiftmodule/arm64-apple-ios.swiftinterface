@@ -1,0 +1,31 @@
+// swift-interface-format-version: 1.0
+// swift-module-flags: -target arm64-apple-ios15.0 -enable-library-evolution -swift-version 5 -module-name SwiftUI
+//
+// A stand-in for SwiftUI's interface, declaring only what animatable_scalars.swift conforms to, as
+// iOS 16.5's SwiftUI declares it: compiled against the real SDK, the conformances it adds would be
+// redundant, and 16.5's own interface no longer builds with this compiler. Nothing of this module
+// is linked: the forward's references are SwiftUI's own symbols, bound to the OS's SwiftUI.
+// Animatable's _makeAnimatable is left out on purpose -- a conformance that does not name it gets
+// SwiftUI's default, which is what one built against SwiftUI gets too.
+import CoreGraphics
+import Swift
+public protocol VectorArithmetic : Swift.AdditiveArithmetic {
+  mutating func scale(by rhs: Swift.Double)
+  var magnitudeSquared: Swift.Double { get }
+}
+extension Swift.Double : SwiftUI.VectorArithmetic {
+  public mutating func scale(by rhs: Swift.Double)
+  public var magnitudeSquared: Swift.Double { get }
+}
+extension Swift.Float : SwiftUI.VectorArithmetic {
+  public mutating func scale(by rhs: Swift.Double)
+  public var magnitudeSquared: Swift.Double { get }
+}
+extension CoreGraphics.CGFloat : SwiftUI.VectorArithmetic {
+  public mutating func scale(by rhs: Swift.Double)
+  public var magnitudeSquared: Swift.Double { get }
+}
+public protocol Animatable {
+  associatedtype AnimatableData : SwiftUI.VectorArithmetic
+  var animatableData: Self.AnimatableData { get set }
+}

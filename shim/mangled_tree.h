@@ -89,6 +89,7 @@ enum mt_kind {
 	MT_CONFORMANCE, // a conformance, or a protocol named for one (`letter` its H operator): never
 	                // written, so it keeps no children
 	MT_RETROACTIVE, // a conformance, then g and an index: popped by the G or Qo that follows
+	MT_DEPENDENT,   // an associated type of a type: Qx, Qy, Qz
 };
 
 #define MT_IS_TYPE 1u     // pops as a Type node does
@@ -111,7 +112,9 @@ struct mt_node {
 
 // Children: MT_NOMINAL [context, identifier]; MT_BOUND [nominal, arguments...]; MT_OPAQUE
 // [reference, arguments...]; MT_TUPLE [type, label or -1] per element; MT_OPTIONAL [type];
-// MT_PACK [type...]; MT_EXPANSION [pattern, count].
+// MT_PACK [type...]; MT_EXPANSION [pattern, count]; MT_DEPENDENT [base, identifier, protocol or
+// -1], its base a generic parameter made for it where the operator names one (Qy, Qz). A
+// protocol spelled by name is an MT_NOMINAL whose letter is P, and no type.
 struct mt_tree {
 	struct mt_node node[MT_MAX_NODES];
 	int16_t children[MT_MAX_CHILDREN];
@@ -516,7 +519,7 @@ static inline int mt_nominal(struct mt_reader *r, char letter) {
 	      (c->kind == MT_REFERENCE && c->ref == MT_REF_TYPE))) {
 		return mt_fail(r, "a nominal type in a context this does not read");
 	}
-	int n = mt_new(r, MT_NOMINAL, MT_IS_TYPE);
+	int n = mt_new(r, MT_NOMINAL, letter == 'P' ? 0 : MT_IS_TYPE);
 	int16_t kids[2] = {(int16_t)context, (int16_t)name};
 	if (n < 0 || !mt_children(r, n, kids, 2) || !mt_substitute(r, n)) {
 		return 0;
@@ -602,6 +605,63 @@ static inline int mt_expansion(struct mt_reader *r) {
 	if (n < 0 || !mt_children(r, n, kids, 2)) {
 		return 0;
 	}
+	return mt_push(r, n);
+}
+
+// An associated type, as demangleAssociatedTypeSimple reads it: its name -- an identifier and,
+// optionally, the protocol it is declared in -- and its base: a type popped from under the name
+// (Qx), a generic parameter written after the operator (Qy), or the first one (Qz). Like a type,
+// it is a substitution.
+static inline int mt_dependent(struct mt_reader *r, char op) {
+	int base = -1;
+	if (op == 'z') {
+		if ((base = mt_new(r, MT_LEAF, MT_IS_TYPE)) < 0 || !mt_spell(r, base, "x", 1)) {
+			return 0;
+		}
+	} else if (op == 'y') {
+		size_t start = r->at;
+		if (r->at < r->length && r->name[r->at] == 'd') {
+			r->at++;
+			if (!mt_index(r) || !mt_index(r)) {
+				return mt_fail(r, "Qyd without its two indices");
+			}
+		} else if (!mt_index(r)) {
+			return mt_fail(r, "Qy without an index");
+		}
+		char text[24] = "q";
+		size_t size = r->at - start;
+		if (size + 1 >= sizeof(text)) {
+			return mt_fail(r, "Qy with an index this does not read");
+		}
+		memcpy(text + 1, r->name + start, size);
+		if ((base = mt_new(r, MT_LEAF, MT_IS_TYPE)) < 0 || !mt_spell(r, base, text, size + 1)) {
+			return 0;
+		}
+	}
+	int protocol = -1;
+	if (r->depth) {
+		const struct mt_node *top = &r->t->node[r->stack[r->depth - 1]];
+		if ((top->kind == MT_REFERENCE && top->ref == MT_REF_PROTOCOL) ||
+		    (top->kind == MT_NOMINAL && top->letter == 'P')) {
+			protocol = mt_pop(r);
+		}
+	}
+	int name = mt_pop(r);
+	if (name < 0 || r->t->node[name].kind != MT_IDENTIFIER) {
+		return mt_fail(r, "an associated type with no name");
+	}
+	if (op == 'x') {
+		base = mt_pop(r);
+		if (base < 0 || !(r->t->node[base].flags & MT_IS_TYPE)) {
+			return mt_fail(r, "Qx of something that is not a type");
+		}
+	}
+	int n = mt_new(r, MT_DEPENDENT, MT_IS_TYPE);
+	int16_t kids[3] = {(int16_t)base, (int16_t)name, (int16_t)protocol};
+	if (n < 0 || !mt_children(r, n, kids, 3) || !mt_substitute(r, n)) {
+		return 0;
+	}
+	r->t->node[n].letter = (uint8_t)op;
 	return mt_push(r, n);
 }
 
@@ -793,8 +853,11 @@ static inline int mt_read_once(struct mt_reader *r) {
 			} else if (r->at < r->length && r->name[r->at] == 'p') {
 				r->at++;
 				ok = mt_expansion(r);
+			} else if (r->at < r->length &&
+			           (r->name[r->at] == 'x' || r->name[r->at] == 'y' || r->name[r->at] == 'z')) {
+				ok = mt_dependent(r, r->name[r->at++]);
 			} else {
-				ok = mt_fail(r, "a Q operator other than Qo, QP and Qp");
+				ok = mt_fail(r, "a Q operator other than Qo, QP, Qp, Qx, Qy and Qz");
 			}
 			break;
 		case 'H':
@@ -824,6 +887,7 @@ static inline int mt_read_once(struct mt_reader *r) {
 		case 'V':
 		case 'C':
 		case 'O':
+		case 'P':
 			ok = mt_nominal(r, (char)c);
 			break;
 		default:
@@ -989,7 +1053,7 @@ static inline int mt_fixable(struct mt_writer *w, int n) {
 			          mt_replacement(w, n, a, &depth, &index) != NULL;
 		}
 	} else if (nd->kind == MT_TUPLE || nd->kind == MT_OPTIONAL || nd->kind == MT_NOMINAL ||
-	           nd->kind == MT_PACK || nd->kind == MT_EXPANSION) {
+	           nd->kind == MT_PACK || nd->kind == MT_EXPANSION || nd->kind == MT_DEPENDENT) {
 		for (int i = 0; fixable && i < nd->count; i++) {
 			int c = mt_child(w->t, n, i);
 			fixable = c < 0 || mt_fixable(w, c);
@@ -1158,6 +1222,15 @@ static inline void mt_write_node(struct mt_writer *w, int n) {
 		mt_write_node(w, mt_child(w->t, n, 0));
 		mt_write_node(w, mt_child(w->t, n, 1));
 		mt_put(w, "Qp", 2);
+		return;
+	case MT_DEPENDENT:
+		// Always with its base written before it, which Qx reads for any of the three.
+		mt_write_node(w, mt_child(w->t, n, 0));
+		mt_write_node(w, mt_child(w->t, n, 1));
+		if (mt_child(w->t, n, 2) >= 0) {
+			mt_write_node(w, mt_child(w->t, n, 2));
+		}
+		mt_put(w, "Qx", 2);
 		return;
 	default:
 		w->failed = 1;
