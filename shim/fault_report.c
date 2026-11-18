@@ -382,6 +382,44 @@ static void oslift_fault(int sig, siginfo_t *info, void *context) {
 		}
 	}
 
+	// OSLIFT_FAULT_DUMP_REG=n: the memory around xn, a word at a time, each one that points somewhere
+	// described -- for a value that was bad before it was used, the neighbours say what holds it.
+	// OSLIFT_FAULT_DUMP_WORDS (default 64) words, half of them before the register's address.
+	if (describe_registers && getenv("OSLIFT_FAULT_DUMP_REG")) {
+		long reg = strtol(getenv("OSLIFT_FAULT_DUMP_REG"), NULL, 10);
+		const char *w = getenv("OSLIFT_FAULT_DUMP_WORDS");
+		long words = w ? strtol(w, NULL, 10) : 64;
+		if (words < 2 || words > 1024) {
+			words = 64;
+		}
+		if (reg >= 0 && reg < 29) {
+			uint64_t start = (registers[reg] & ~7ULL) - (uint64_t)(words / 2) * 8;
+			for (long i = 0; i < words; i++) {
+				uint64_t at = start + (uint64_t)i * 8, word = 0;
+				if (!oslift_read_word(at, &word)) {
+					continue;
+				}
+				put(&o, "[oslift]   dump x");
+				put_dec(&o, (uint64_t)reg);
+				put(&o, (long)(at - (registers[reg] & ~7ULL)) < 0 ? " -" : " +");
+				int64_t delta = (int64_t)(at - (registers[reg] & ~7ULL));
+				put_hex(&o, (uint64_t)(delta < 0 ? -delta : delta));
+				put(&o, " ");
+				put_hex(&o, word);
+				char what[512] = "";
+				if (word > 0x100000000ULL && (word & VA_MASK) < 0x300000000ULL) {
+					oslift_describe_address_in_fault(word & 0x7FFFFFFFFFULL, what, sizeof(what));
+				}
+				if (what[0] && strcmp(what, "not readable") != 0) {
+					put(&o, "  ");
+					put(&o, what);
+				}
+				put(&o, "\n");
+				flush(&o, buf);
+			}
+		}
+	}
+
 	// Which image each frame is in, described as the registers are: an image and an offset, with no
 	// runtime asked for a name. tools/symbolicate.py names the offsets afterwards.
 	for (int i = 0; i < count; i++) {

@@ -8,6 +8,9 @@
 @interface OsliftMutableTraits : NSObject {
 	@public
 	UITraitCollection *_current;
+	// An app's own traits set through the typed subscripts (trait_typed.m): the trait's metadata
+	// (an NSNumber of its address) to its value (an NSNumber). Nil until one is set.
+	NSMutableDictionary *_custom;
 }
 - (void)apply:(UITraitCollection *)trait;
 // The traits the older API can express (trait_mutations.m implements each getter and setter).

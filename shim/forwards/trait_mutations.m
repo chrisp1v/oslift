@@ -21,6 +21,7 @@
 
 - (void)dealloc {
 	[_current release];
+	[_custom release];
 	[super dealloc];
 }
 

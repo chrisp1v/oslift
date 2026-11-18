@@ -61,6 +61,7 @@
 
 static char overrides_key;   // the receiver's recorded overrides (a UITraitCollection)
 static char pushed_key;      // what was last put in force for a view controller
+static char custom_key;      // the receiver's recorded overrides of an app's own traits
 
 // ---------------------------------------------------------------------------------------------
 // Putting overrides in force.
@@ -127,13 +128,20 @@ static void put_in_force(id owner, UITraitCollection *traits) {
 
 static id overrides_get(id owner) {
 	UITraitCollection *traits = objc_getAssociatedObject(owner, &overrides_key);
-	return oslift_mutable_traits_new(traits ?: empty_collection());
+	OsliftMutableTraits *value = oslift_mutable_traits_new(traits ?: empty_collection());
+	NSDictionary *custom = objc_getAssociatedObject(owner, &custom_key);
+	if (custom) {
+		value->_custom = [custom mutableCopy];
+	}
+	return value;
 }
 
 static void overrides_set(id owner, id value) {
 	if ([value isKindOfClass:[OsliftMutableTraits class]]) {
 		UITraitCollection *traits = ((OsliftMutableTraits *)value)->_current;
 		objc_setAssociatedObject(owner, &overrides_key, traits, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+		objc_setAssociatedObject(owner, &custom_key, ((OsliftMutableTraits *)value)->_custom,
+		                         OBJC_ASSOCIATION_COPY_NONATOMIC);
 		put_in_force(owner, traits);
 	}
 	[value release];

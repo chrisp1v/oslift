@@ -151,8 +151,6 @@
 // OSLIFT_ALIAS: _$s7SwiftUI4ViewP14osliftforwardsE27osliftScrollIndicatorsFlash8onAppearQrSb_tFQOMQ _$s7SwiftUI4ViewPAAE21scrollIndicatorsFlash8onAppearQrSb_tFQOMQ
 // OSLIFT_PROVIDES: _$s7SwiftUI4ViewPAAE20invalidatableContentyQrSbF
 // OSLIFT_ALIAS: _$s7SwiftUI4ViewP14osliftforwardsE26osliftInvalidatableContentyQrSbFQOMQ _$s7SwiftUI4ViewPAAE20invalidatableContentyQrSbFQOMQ
-// OSLIFT_PROVIDES: _$s7SwiftUI4ViewPAAE18listSectionSpacingyQr12CoreGraphics7CGFloatVF
-// OSLIFT_ALIAS: _$s7SwiftUI4ViewP14osliftforwardsE24osliftListSectionSpacingyQr12CoreGraphics7CGFloatVFQOMQ _$s7SwiftUI4ViewPAAE18listSectionSpacingyQr12CoreGraphics7CGFloatVFQOMQ
 // OSLIFT_PROVIDES: _$s7SwiftUI4ViewPAAE18listSectionMarginsyQrAA4EdgeO3SetV_12CoreGraphics7CGFloatVSgtF
 // OSLIFT_ALIAS: _$s7SwiftUI4ViewP14osliftforwardsE24osliftListSectionMarginsyQrAA4EdgeO3SetV_12CoreGraphics7CGFloatVSgtFQOMQ _$s7SwiftUI4ViewPAAE18listSectionMarginsyQrAA4EdgeO3SetV_12CoreGraphics7CGFloatVSgtFQOMQ
 // OSLIFT_PROVIDES: _$s7SwiftUI4ViewPAAE13listRowInsetsyQrAA4EdgeO3SetV_12CoreGraphics7CGFloatVSgtF
@@ -639,8 +637,6 @@ extension View {
 	@_silgen_name("$s7SwiftUI4ViewPAAE20invalidatableContentyQrSbF")
 	public func osliftInvalidatableContent(_ invalidatable: Bool) -> some View { self }
 
-	@_silgen_name("$s7SwiftUI4ViewPAAE18listSectionSpacingyQr12CoreGraphics7CGFloatVF")
-	public func osliftListSectionSpacing(_ spacing: CGFloat) -> some View { self }
 
 	@_silgen_name("$s7SwiftUI4ViewPAAE18listSectionMarginsyQrAA4EdgeO3SetV_12CoreGraphics7CGFloatVSgtF")
 	public func osliftListSectionMargins(_ edges: Edge.Set, _ length: CGFloat?) -> some View { self }

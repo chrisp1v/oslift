@@ -382,6 +382,44 @@ static void add_leaf(struct frozen_eval *e, size_t size, const void *type, struc
 	e->out->leaves++;
 }
 
+// A type the runtime cannot find by name -- one of a framework this OS does not have, such as iOS
+// 17's Symbols -- by its metadata accessor, `$s<name>Ma`, which is what an app calls for it and
+// the layer answers with a stand-in. Laying a property of it out by that stand-in agrees with the
+// app, which places the properties after it by the same metadata: SwiftUI's
+// _IndefiniteSymbolEffectModifier, left at size 0 for want of SymbolEffectConfiguration, was
+// written a byte past its end by the Claude app (its isActive), into the next value. Only a plain
+// nominal name -- no generic arguments, no substitutions -- has an accessor of that name taking
+// just the request.
+static const void *by_accessor(const char *name, size_t length) {
+	if (length < 3 || length > 200 || name[0] < '1' || name[0] > '9') {
+		return NULL;
+	}
+	char last = name[length - 1];
+	if (last != 'V' && last != 'O' && last != 'C') {
+		return NULL;
+	}
+	for (size_t i = 0; i < length; i++) {
+		unsigned char c = (unsigned char)name[i];
+		if (c < 0x20 || c == 'y' || c == 'G' || c == '_') {
+			return NULL;
+		}
+	}
+	char symbol[256];
+	snprintf(symbol, sizeof symbol, "$s%.*sMa", (int)length, name);
+	typedef struct { const void *metadata; size_t state; } response;
+	typedef SWIFTCALL response (*accessor)(size_t request);
+	accessor ma = (accessor)dlsym(RTLD_DEFAULT, symbol);
+	if (!ma) {
+		return NULL;
+	}
+	const void *type = ma(0).metadata;
+	if (type) {
+		fprintf(stderr, "[oslift] frozen: %.*s by its accessor, a stand-in of %zu bytes\n",
+		        (int)length, name, ((const size_t *)(((const uintptr_t *)type)[-1] & 0x7FFFFFFFFFull))[8]);
+	}
+	return type;
+}
+
 static int shape_of_type(struct frozen_eval *e, const void *type, struct frozen_shape *s) {
 	const value_witnesses *vw = witnesses(type);
 	if (!vw || (vw->flags & VW_INCOMPLETE)) {
@@ -449,8 +487,29 @@ static int lay_out_field(struct frozen_eval *e, int depth, struct frozen_shape *
 		const char *name = (const char *)&f->name + f->name;
 		const void *type = swift_getTypeByMangledNameInContext(name, f->arg, e->context, e->args);
 		if (!type) {
-			snprintf(e->why, sizeof e->why, "this OS has no %.*s", (int)f->arg, name);
-			return 0;
+			type = by_accessor(name, f->arg);
+		}
+		if (!type) {
+			// A type of a framework this OS does not have, with no stand-in either: nothing here
+			// can make or read its bytes -- a stub that returns one writes none -- and the app
+			// places what follows it by the enclosing type's field offsets, which are these. So it
+			// is laid out as what it is to this OS: empty, or, where the SDK fixes its layout and
+			// the app inlines it at that size, plain data of that size.
+			if (f->size != FROZEN_ANY && f->align != FROZEN_ANY && f->align &&
+			    !(f->align & (f->align - 1)) && f->align <= 256) {
+				s->size = f->size;
+				s->align_mask = f->align - 1;
+			} else {
+				s->size = 0;
+				s->align_mask = 0;
+			}
+			s->pod = s->bitwise_takable = 1;
+			s->xi = 0;
+			s->xi_leaf = -1;
+			if (s->size) add_leaf(e, s->size, NULL, s);
+			fprintf(stderr, "[oslift] frozen: this OS has no %.*s; laid out as %zu bytes of nothing\n",
+			        (int)f->arg, name, s->size);
+			return 1;
 		}
 		if (!shape_of_type(e, type, s)) return 0;
 		// The SDK's fixed layout for it, where it has one: a type this OS has with another layout

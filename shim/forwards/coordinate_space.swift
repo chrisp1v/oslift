@@ -15,6 +15,14 @@
 // OSLIFT_PROVIDES: _$s7SwiftUI23CoordinateSpaceProtocolPA2A05NamedcD0VRszrlE10scrollViewAEvgZ
 // OSLIFT_PROVIDES: _$s7SwiftUI13GeometryProxyV5frame2inSo6CGRectVx_tAA23CoordinateSpaceProtocolRzlF
 // OSLIFT_PROVIDES: _$s7SwiftUI13GeometryProxyV6bounds2ofSo6CGRectVSgAA20NamedCoordinateSpaceV_tF
+// OSLIFT_PROVIDES: _$s7SwiftUI23CoordinateSpaceProtocolPA2A06GlobalcD0VRszrlE6globalAEvgZ
+// OSLIFT_PROVIDES: _$s7SwiftUI23CoordinateSpaceProtocolPA2A05LocalcD0VRszrlE5localAEvgZ
+// OSLIFT_PROVIDES: _$s7SwiftUI11DragGestureV15minimumDistance15coordinateSpaceAC12CoreGraphics7CGFloatV_xtcAA010CoordinateH8ProtocolRzlufC
+//
+// `.global` and `.local` make values that carry nothing (their stand-ins have size 0), so their
+// getters write nothing. DragGesture(minimumDistance:coordinateSpace: some CoordinateSpaceProtocol)
+// is the older DragGesture over the CoordinateSpace the value names; as a stub it answered a
+// gesture of garbage, which SwiftUI retained and faulted on (the Claude app's sidebar).
 import SwiftUI
 
 // What a NamedCoordinateSpace is here. Five words (CoordinateSpace's AnyHashable payload), so it
@@ -33,6 +41,18 @@ public func osliftNamedCoordinateSpace<H: Hashable>(_ name: H) -> OsliftNamedCoo
 @_silgen_name("$s7SwiftUI23CoordinateSpaceProtocolPA2A05NamedcD0VRszrlE10scrollViewAEvgZ")
 public func osliftScrollViewCoordinateSpace() -> OsliftNamedCoordinateSpace {
 	OsliftNamedCoordinateSpace(space: .named(AnyHashable("_oslift.scrollView")))
+}
+
+public struct OsliftEmptyCoordinateSpace {}
+
+@_silgen_name("$s7SwiftUI23CoordinateSpaceProtocolPA2A06GlobalcD0VRszrlE6globalAEvgZ")
+public func osliftGlobalCoordinateSpace() -> OsliftEmptyCoordinateSpace {
+	OsliftEmptyCoordinateSpace()
+}
+
+@_silgen_name("$s7SwiftUI23CoordinateSpaceProtocolPA2A05LocalcD0VRszrlE5localAEvgZ")
+public func osliftLocalCoordinateSpace() -> OsliftEmptyCoordinateSpace {
+	OsliftEmptyCoordinateSpace()
 }
 
 // Stands in for CoordinateSpaceProtocol, which this OS does not have, so that the conformance's
@@ -56,6 +76,15 @@ extension GeometryProxy {
 	@_silgen_name("$s7SwiftUI13GeometryProxyV6bounds2ofSo6CGRectVSgAA20NamedCoordinateSpaceV_tF")
 	public func osliftBounds(of space: UnsafeRawPointer) -> CGRect? {
 		nil
+	}
+}
+
+extension DragGesture {
+	@_silgen_name("$s7SwiftUI11DragGestureV15minimumDistance15coordinateSpaceAC12CoreGraphics7CGFloatV_xtcAA010CoordinateH8ProtocolRzlufC")
+	public init<T: OsliftCoordinateSpaceRequirement>(osliftMinimumDistance minimumDistance: CGFloat,
+	                                                 coordinateSpace: T) {
+		self.init(minimumDistance: minimumDistance,
+		          coordinateSpace: osliftCoordinateSpace(of: coordinateSpace))
 	}
 }
 
